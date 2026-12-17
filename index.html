@@ -8,1069 +8,193 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --gold: #b8860b;
-    --gold-light: #c9a84c;
-    --navy: #1a3a5c;
-    --slate: #5a7a9a;
-    --cream: #f7f3ec;
-    --cream-dark: #ede8df;
-    --white: #ffffff;
-    --text: #2c2c2c;
-    --text-muted: #888;
-    --error: #c0392b;
-    --success: #27ae60;
-    --border: #d4c9b0;
+    --gold: #b8860b; --gold-light: #c9a84c; --navy: #1a3a5c; --slate: #5a7a9a;
+    --cream: #f7f3ec; --cream-dark: #ede8df; --white: #ffffff; --text: #2c2c2c;
+    --text-muted: #888; --error: #c0392b; --success: #27ae60; --border: #d4c9b0;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    min-height: 100vh;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
 
   /* ===== PAGES ===== */
   .page { display: none; min-height: 100vh; }
   .page.active { display: flex; }
 
   /* ===== LOGIN PAGE ===== */
-  #page-login {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: var(--navy);
-    position: relative;
-    overflow: hidden;
-  }
-
-  #page-login::before {
-    content: '';
-    position: absolute;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(184,134,11,0.15) 0%, transparent 70%);
-    top: -200px; right: -200px;
-  }
-
-  #page-login::after {
-    content: '';
-    position: absolute;
-    width: 400px; height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(90,122,154,0.2) 0%, transparent 70%);
-    bottom: -100px; left: -100px;
-  }
-
-  .login-box {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 20px;
-    padding: 48px 44px;
-    width: 100%;
-    max-width: 440px;
-    backdrop-filter: blur(10px);
-    position: relative;
-    z-index: 1;
-  }
-
-  .login-logo {
-    text-align: center;
-    margin-bottom: 36px;
-  }
-
-  .login-logo .brand {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: var(--gold-light);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .login-logo h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    color: var(--white);
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .login-logo p {
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-    margin-top: 8px;
-    font-weight: 300;
-  }
-
-  .tabs {
-    display: flex;
-    background: rgba(255,255,255,0.05);
-    border-radius: 8px;
-    padding: 4px;
-    margin-bottom: 28px;
-  }
-
-  .tab-btn {
-    flex: 1;
-    padding: 10px;
-    border: none;
-    background: transparent;
-    color: rgba(255,255,255,0.5);
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
-  }
-
-  .tab-btn.active {
-    background: var(--gold);
-    color: var(--white);
-  }
-
+  #page-login { flex-direction: column; align-items: center; justify-content: center; background: var(--navy); position: relative; overflow: hidden; }
+  #page-login::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(184,134,11,0.15) 0%, transparent 70%); top: -200px; right: -200px; }
+  #page-login::after { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(90,122,154,0.2) 0%, transparent 70%); bottom: -100px; left: -100px; }
+  .login-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.3); border-radius: 20px; padding: 48px 44px; width: 100%; max-width: 440px; backdrop-filter: blur(10px); position: relative; z-index: 1; }
+  .login-logo { text-align: center; margin-bottom: 36px; }
+  .login-logo .brand { font-size: 11px; letter-spacing: 4px; color: var(--gold-light); text-transform: uppercase; display: block; margin-bottom: 8px; }
+  .login-logo h1 { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--white); font-weight: 700; line-height: 1; }
+  .login-logo p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 8px; font-weight: 300; }
+  .tabs { display: flex; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 4px; margin-bottom: 28px; }
+  .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 500; border-radius: 6px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+  .tab-btn.active { background: var(--gold); color: var(--white); }
   .form-group { margin-bottom: 20px; }
-
-  .form-group label {
-    display: block;
-    font-size: 12px;
-    color: rgba(255,255,255,0.6);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    font-weight: 500;
-  }
-
-  .form-group input {
-    width: 100%;
-    padding: 14px 16px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 8px;
-    color: var(--white);
-    font-size: 15px;
-    font-family: inherit;
-    transition: border-color 0.2s;
-    outline: none;
-  }
-
-  .form-group input:focus {
-    border-color: var(--gold-light);
-  }
-
+  .form-group label { display: block; font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; font-weight: 500; }
+  .form-group input { width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: var(--white); font-size: 15px; font-family: inherit; transition: border-color 0.2s; outline: none; }
+  .form-group input:focus { border-color: var(--gold-light); }
   .form-group input::placeholder { color: rgba(255,255,255,0.3); }
-
-  .btn-primary {
-    width: 100%;
-    padding: 16px;
-    background: var(--gold);
-    border: none;
-    border-radius: 8px;
-    color: var(--white);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s;
-    letter-spacing: 0.3px;
-  }
-
+  .btn-primary { width: 100%; padding: 16px; background: var(--gold); border: none; border-radius: 8px; color: var(--white); font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.2s; letter-spacing: 0.3px; }
   .btn-primary:hover { background: var(--gold-light); }
   .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-  .login-footer {
-    text-align: center;
-    margin-top: 24px;
-    font-size: 13px;
-    color: rgba(255,255,255,0.4);
-  }
-
-  .login-footer a {
-    color: var(--gold-light);
-    text-decoration: none;
-  }
-
-  .login-footer a:hover {
-    color: var(--white);
-  }
-
-  .footer-links {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-
-  .login-footer p {
-    color: rgba(255,255,255,0.3);
-    font-size: 11px;
-    margin-top: 8px;
-  }
-
-  .plans-preview {
-    display: flex;
-    gap: 12px;
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .plan-mini {
-    flex: 1;
-    text-align: center;
-    padding: 12px 8px;
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-  }
-
+  .login-footer { text-align: center; margin-top: 24px; font-size: 13px; color: rgba(255,255,255,0.4); }
+  .login-footer a { color: var(--gold-light); text-decoration: none; }
+  .login-footer a:hover { color: var(--white); }
+  .footer-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .login-footer p { color: rgba(255,255,255,0.3); font-size: 11px; margin-top: 8px; }
+  .plans-preview { display: flex; gap: 12px; margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .plan-mini { flex: 1; text-align: center; padding: 12px 8px; border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
   .plan-mini:hover { border-color: var(--gold-light); background: rgba(184,134,11,0.1); }
-
-  .plan-mini .plan-name {
-    font-size: 11px;
-    color: var(--gold-light);
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .plan-mini .plan-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    color: var(--white);
-    font-weight: 700;
-  }
-
-  .plan-mini .plan-period {
-    font-size: 10px;
-    color: rgba(255,255,255,0.4);
-    display: block;
-  }
-
+  .plan-mini .plan-name { font-size: 11px; color: var(--gold-light); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .plan-mini .plan-price { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); font-weight: 700; }
+  .plan-mini .plan-period { font-size: 10px; color: rgba(255,255,255,0.4); display: block; }
   .msg { padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
   .msg.error { background: rgba(192,57,43,0.2); border: 1px solid rgba(192,57,43,0.4); color: #ff8a80; }
   .msg.success { background: rgba(39,174,96,0.2); border: 1px solid rgba(39,174,96,0.4); color: #69f0ae; }
 
   /* ===== APP PAGE ===== */
-  #page-app {
-    flex-direction: column;
-    background: var(--cream);
-  }
-
-  /* Header */
-  .app-header {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 0 32px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .header-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .header-logo .logo-mark {
-    width: 32px; height: 32px;
-    background: var(--navy);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    color: var(--gold-light);
-    font-size: 16px;
-    font-weight: 700;
-  }
-
-  .header-logo span {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    color: var(--navy);
-    font-weight: 700;
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .plan-badge {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: var(--cream-dark);
-    color: var(--slate);
-  }
-
-  .plan-badge.trial {
-    background: #fff3e0;
-    color: #e65100;
-  }
-
-  .user-email {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  .btn-logout {
-    font-size: 13px;
-    color: var(--text-muted);
-    background: none;
-    border: 1px solid var(--border);
-    padding: 6px 14px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.2s;
-  }
-
+  #page-app { flex-direction: column; background: var(--cream); }
+  .app-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .header-logo { display: flex; align-items: center; gap: 10px; }
+  .header-logo .logo-mark { width: 32px; height: 32px; background: var(--navy); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 16px; font-weight: 700; }
+  .header-logo span { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); font-weight: 700; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .plan-badge { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: var(--cream-dark); color: var(--slate); }
+  .plan-badge.trial { background: #fff3e0; color: #e65100; }
+  .user-email { font-size: 13px; color: var(--text-muted); }
+  .btn-logout { font-size: 13px; color: var(--text-muted); background: none; border: 1px solid var(--border); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: all 0.2s; }
   .btn-logout:hover { color: var(--text); border-color: #aaa; }
-
-  /* Trial banner */
-  .trial-banner {
-    background: linear-gradient(135deg, #e65100 0%, #f57c00 100%);
-    padding: 16px 32px;
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
-  }
-
-  .trial-banner .trial-info h4 {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .trial-banner .trial-info p {
-    font-size: 13px;
-    opacity: 0.9;
-  }
-
-  .trial-banner .btn-upgrade {
-    background: var(--white);
-    color: #e65100;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    text-decoration: none;
-    display: inline-block;
-  }
-
-  /* Layout */
-  .app-body {
-    display: flex;
-    flex: 1;
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 40px 32px;
-    gap: 32px;
-  }
-
-  /* Sidebar */
-  .sidebar {
-    width: 240px;
-    flex-shrink: 0;
-  }
-
+  .trial-banner { background: linear-gradient(135deg, #e65100 0%, #f57c00 100%); padding: 16px 32px; color: var(--white); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.1); }
+  .trial-banner .trial-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .trial-banner .trial-info p { font-size: 13px; opacity: 0.9; }
+  .trial-banner .btn-upgrade { background: var(--white); color: #e65100; border: none; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+  .app-body { display: flex; flex: 1; max-width: 1100px; margin: 0 auto; width: 100%; padding: 40px 32px; gap: 32px; }
+  .sidebar { width: 240px; flex-shrink: 0; }
   .sidebar-section { margin-bottom: 32px; }
-
-  .sidebar-title {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 12px;
-    padding-left: 4px;
-  }
-
-  .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    color: var(--text-muted);
-    transition: all 0.2s;
-    font-weight: 400;
-    border: none;
-    background: none;
-    width: 100%;
-    text-align: left;
-    font-family: inherit;
-  }
-
+  .sidebar-title { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 12px; padding-left: 4px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--text-muted); transition: all 0.2s; font-weight: 400; border: none; background: none; width: 100%; text-align: left; font-family: inherit; text-decoration: none; }
   .nav-item:hover { background: var(--cream-dark); color: var(--text); }
   .nav-item.active { background: var(--navy); color: var(--white); font-weight: 500; }
-
   .nav-item .icon { font-size: 16px; }
-
-  .credits-box {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-  }
-
-  .credits-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-
-  .credits-count {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    color: var(--navy);
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .credits-sub {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-
-  /* Main content */
+  .credits-box { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .credits-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 8px; }
+  .credits-count { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); font-weight: 700; line-height: 1; }
+  .credits-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
   .main-content { flex: 1; min-width: 0; }
-
-  /* Views */
   .view { display: none; }
   .view.active { display: block; }
 
   /* Dashboard view */
-  .welcome-banner {
-    background: var(--navy);
-    border-radius: 16px;
-    padding: 32px;
-    color: var(--white);
-    margin-bottom: 28px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .welcome-banner::after {
-    content: '';
-    position: absolute;
-    right: -40px; top: -40px;
-    width: 200px; height: 200px;
-    border-radius: 50%;
-    background: rgba(184,134,11,0.2);
-  }
-
-  .welcome-banner h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    margin-bottom: 8px;
-    position: relative;
-  }
-
-  .welcome-banner p {
-    font-size: 14px;
-    color: rgba(255,255,255,0.6);
-    font-weight: 300;
-    position: relative;
-  }
-
-  .btn-new {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--gold);
-    color: var(--white);
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    margin-top: 20px;
-    transition: background 0.2s;
-    position: relative;
-  }
-
+  .welcome-banner { background: var(--navy); border-radius: 16px; padding: 32px; color: var(--white); margin-bottom: 28px; position: relative; overflow: hidden; }
+  .welcome-banner::after { content: ''; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; border-radius: 50%; background: rgba(184,134,11,0.2); }
+  .welcome-banner h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; position: relative; }
+  .welcome-banner p { font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 300; position: relative; }
+  .btn-new { display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--white); border: none; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; margin-top: 20px; transition: background 0.2s; position: relative; }
   .btn-new:hover { background: var(--gold-light); }
-  .btn-new:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-
-  .stat-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-
-  .stat-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 36px;
-    color: var(--navy);
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .recent-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .empty-state {
-    background: var(--white);
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-    padding: 48px;
-    text-align: center;
-    color: var(--text-muted);
-  }
-
+  .btn-new:disabled { opacity: 0.5; cursor: not-allowed; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--navy); font-weight: 700; line-height: 1; }
+  .recent-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .empty-state { background: var(--white); border: 1px dashed var(--border); border-radius: 12px; padding: 48px; text-align: center; color: var(--text-muted); }
   .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
   .empty-state p { font-size: 14px; }
 
   /* Generator view */
-  .generator-header {
-    margin-bottom: 28px;
-  }
-
-  .generator-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-
-  .generator-header p {
-    font-size: 14px;
-    color: var(--text-muted);
-  }
-
-  .phase-indicator {
-    display: flex;
-    gap: 0;
-    margin-bottom: 32px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .phase-step {
-    flex: 1;
-    padding: 14px 12px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-muted);
-    border-right: 1px solid var(--border);
-    transition: all 0.3s;
-  }
-
+  .generator-header { margin-bottom: 28px; }
+  .generator-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 6px; }
+  .generator-header p { font-size: 14px; color: var(--text-muted); }
+  .phase-indicator { display: flex; gap: 0; margin-bottom: 32px; background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .phase-step { flex: 1; padding: 14px 12px; text-align: center; font-size: 12px; font-weight: 500; color: var(--text-muted); border-right: 1px solid var(--border); transition: all 0.3s; }
   .phase-step:last-child { border-right: none; }
-
-  .phase-step.active {
-    background: var(--navy);
-    color: var(--white);
-  }
-
-  .phase-step.done {
-    background: var(--cream-dark);
-    color: var(--gold);
-  }
-
-  .phase-step .step-num {
-    display: block;
-    font-size: 18px;
-    font-family: 'Playfair Display', serif;
-    margin-bottom: 2px;
-  }
+  .phase-step.active { background: var(--navy); color: var(--white); }
+  .phase-step.done { background: var(--cream-dark); color: var(--gold); }
+  .phase-step .step-num { display: block; font-size: 18px; font-family: 'Playfair Display', serif; margin-bottom: 2px; }
 
   /* File upload */
-  .file-upload-area {
-    background: var(--white);
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    text-align: center;
-    margin-bottom: 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .file-upload-area:hover {
-    border-color: var(--slate);
-    background: var(--cream);
-  }
-
-  .file-upload-area.has-files {
-    border-style: solid;
-    border-color: var(--gold);
-    background: rgba(184,134,11,0.05);
-  }
-
-  .file-upload-area input[type="file"] {
-    display: none;
-  }
-
-  .file-upload-icon {
-    font-size: 32px;
-    margin-bottom: 8px;
-  }
-
-  .file-upload-text {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  .file-upload-text strong {
-    color: var(--gold);
-  }
-
-  .uploaded-files {
-    margin-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-  }
-
-  .file-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background: var(--cream-dark);
-    border-radius: 6px;
-    font-size: 12px;
-    color: var(--text);
-  }
-
-  .file-tag .remove {
-    cursor: pointer;
-    color: var(--error);
-    font-weight: bold;
-  }
+  .file-upload-area { background: var(--white); border: 2px dashed var(--border); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 20px; cursor: pointer; transition: all 0.2s; }
+  .file-upload-area:hover { border-color: var(--slate); background: var(--cream); }
+  .file-upload-area.has-files { border-style: solid; border-color: var(--gold); background: rgba(184,134,11,0.05); }
+  .file-upload-area input[type="file"] { display: none; }
+  .file-upload-icon { font-size: 32px; margin-bottom: 8px; }
+  .file-upload-text { font-size: 13px; color: var(--text-muted); }
+  .file-upload-text strong { color: var(--gold); }
+  .uploaded-files { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .file-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--cream-dark); border-radius: 6px; font-size: 12px; color: var(--text); }
+  .file-tag .remove { cursor: pointer; color: var(--error); font-weight: bold; }
 
   /* Chat interface */
-  .chat-container {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .chat-messages {
-    height: 420px;
-    overflow-y: auto;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
+  .chat-container { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .chat-messages { height: 420px; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
   .chat-messages::-webkit-scrollbar { width: 4px; }
   .chat-messages::-webkit-scrollbar-track { background: transparent; }
   .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  .msg-bubble {
-    max-width: 85%;
-    padding: 14px 18px;
-    border-radius: 12px;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .msg-bubble.ai {
-    background: var(--cream);
-    border: 1px solid var(--border);
-    align-self: flex-start;
-    border-bottom-left-radius: 4px;
-  }
-
-  .msg-bubble.user {
-    background: var(--navy);
-    color: var(--white);
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-  }
-
-  .msg-bubble.ai .ai-label {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 6px;
-    display: block;
-  }
-
-  .msg-bubble pre {
-    white-space: pre-wrap;
-    font-family: inherit;
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .msg-bubble .copy-btn {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 6px 12px;
-    background: var(--gold);
-    color: var(--white);
-    border: none;
-    border-radius: 4px;
-    font-size: 11px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  .msg-bubble .copy-btn:hover {
-    background: var(--gold-light);
-  }
-
-  .chat-input-area {
-    border-top: 1px solid var(--border);
-    padding: 16px 20px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-end;
-  }
-
-  .chat-input {
-    flex: 1;
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: inherit;
-    resize: none;
-    outline: none;
-    min-height: 48px;
-    max-height: 120px;
-    line-height: 1.5;
-    color: var(--text);
-    background: var(--cream);
-    transition: border-color 0.2s;
-  }
-
+  .msg-bubble { max-width: 85%; padding: 14px 18px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+  .msg-bubble.ai { background: var(--cream); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg-bubble.user { background: var(--navy); color: var(--white); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg-bubble.ai .ai-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; display: block; }
+  .msg-bubble pre { white-space: pre-wrap; font-family: inherit; font-size: 13px; line-height: 1.7; }
+  .msg-bubble .copy-btn { display: inline-block; margin-top: 8px; padding: 6px 12px; background: var(--gold); color: var(--white); border: none; border-radius: 4px; font-size: 11px; cursor: pointer; font-family: inherit; }
+  .msg-bubble .copy-btn:hover { background: var(--gold-light); }
+  .chat-input-area { border-top: 1px solid var(--border); padding: 16px 20px; display: flex; gap: 12px; align-items: flex-end; }
+  .chat-input { flex: 1; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; resize: none; outline: none; min-height: 48px; max-height: 120px; line-height: 1.5; color: var(--text); background: var(--cream); transition: border-color 0.2s; }
   .chat-input:focus { border-color: var(--slate); }
-
-  .btn-send {
-    width: 48px; height: 48px;
-    background: var(--navy);
-    border: none;
-    border-radius: 8px;
-    color: var(--white);
-    cursor: pointer;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-    flex-shrink: 0;
-  }
-
+  .btn-send { width: 48px; height: 48px; background: var(--navy); border: none; border-radius: 8px; color: var(--white); cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0; }
   .btn-send:hover { background: var(--slate); }
   .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .typing-indicator {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    padding: 14px 18px;
-    background: var(--cream);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    border-bottom-left-radius: 4px;
-    width: fit-content;
-  }
-
-  .typing-dot {
-    width: 6px; height: 6px;
-    background: var(--slate);
-    border-radius: 50%;
-    animation: typing 1.4s infinite;
-  }
-
+  .typing-indicator { display: flex; gap: 4px; align-items: center; padding: 14px 18px; background: var(--cream); border: 1px solid var(--border); border-radius: 12px; border-bottom-left-radius: 4px; width: fit-content; }
+  .typing-dot { width: 6px; height: 6px; background: var(--slate); border-radius: 50%; animation: typing 1.4s infinite; }
   .typing-dot:nth-child(2) { animation-delay: 0.2s; }
   .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-  @keyframes typing {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-    30% { transform: translateY(-6px); opacity: 1; }
-  }
+  @keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-6px); opacity: 1; } }
 
   /* Media outlets list */
-  .outlets-section {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-top: 20px;
-  }
-
-  .outlets-section h3 {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 12px;
-  }
-
-  .outlets-section .trial-notice {
-    background: #fff3e0;
-    border: 1px solid #e65100;
-    border-radius: 8px;
-    padding: 12px;
-    font-size: 13px;
-    color: #e65100;
-    margin-bottom: 16px;
-  }
-
-  .outlet-item {
-    padding: 12px;
-    border-bottom: 1px solid var(--cream-dark);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .outlet-item:last-child {
-    border-bottom: none;
-  }
-
-  .outlet-name {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .outlet-email {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  .outlet-email.hidden {
-    color: var(--gold);
-    font-style: italic;
-  }
-
-  .outlet-contact {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .outlet-phone {
-    font-size: 13px;
-    color: var(--slate);
-  }
-
-  .press-monitoring {
-    background: linear-gradient(135deg, var(--cream-dark) 0%, var(--white) 100%);
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 20px;
-  }
-
-  .press-monitoring h4 {
-    font-size: 16px;
-    color: var(--navy);
-    margin-bottom: 12px;
-  }
-
-  .press-monitoring p {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-
-  .press-monitoring ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .press-monitoring li {
-    font-size: 13px;
-    color: var(--text);
-    padding: 6px 0;
-  }
+  .outlets-section { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-top: 20px; }
+  .outlets-section h3 { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .outlets-section .trial-notice { background: #fff3e0; border: 1px solid #e65100; border-radius: 8px; padding: 12px; font-size: 13px; color: #e65100; margin-bottom: 16px; }
+  .outlet-item { padding: 12px; border-bottom: 1px solid var(--cream-dark); display: flex; justify-content: space-between; align-items: center; }
+  .outlet-item:last-child { border-bottom: none; }
+  .outlet-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .outlet-email { font-size: 13px; color: var(--text-muted); }
+  .outlet-email.hidden { color: var(--gold); font-style: italic; }
+  .outlet-contact { display: flex; flex-direction: column; gap: 4px; }
+  .outlet-phone { font-size: 13px; color: var(--slate); }
+  .sector-info { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .sector-info strong { color: var(--navy); }
+  .sector-picker { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+  .sector-picker select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 13px; }
+  .sector-picker button { padding: 8px 14px; background: var(--navy); color: var(--white); border: none; border-radius: 6px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .press-monitoring { background: linear-gradient(135deg, var(--cream-dark) 0%, var(--white) 100%); border: 1px solid var(--gold); border-radius: 12px; padding: 20px; margin-top: 20px; }
+  .press-monitoring h4 { font-size: 16px; color: var(--navy); margin-bottom: 12px; }
+  .press-monitoring p { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+  .clipping { padding: 10px 14px; background: var(--white); border: 1px solid var(--cream-dark); border-radius: 8px; margin-bottom: 6px; }
+  .clipping a { color: var(--navy); text-decoration: none; font-size: 13px; font-weight: 500; }
+  .clipping .meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .clipping .snippet { font-size: 12px; color: var(--text); margin-top: 4px; }
 
   /* Archive view */
-  .archive-empty {
-    background: var(--white);
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-    padding: 60px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-
-  .release-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
-
+  .archive-empty { background: var(--white); border: 1px dashed var(--border); border-radius: 12px; padding: 60px; text-align: center; color: var(--text-muted); font-size: 14px; }
+  .release-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color 0.2s; }
   .release-card:hover { border-color: var(--slate); }
-
-  .release-info h4 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
-
-  .release-info span {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  .release-status {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 4px;
-  }
-
+  .release-info h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .release-info span { font-size: 12px; color: var(--text-muted); }
+  .release-status { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; }
   .status-draft { background: #fff3e0; color: #e65100; }
   .status-sent { background: #e8f5e9; color: #2e7d32; }
+  .status-closed { background: #e8f5e9; color: #2e7d32; }
 
-  /* Upgrade banner */
-  .upgrade-banner {
-    background: linear-gradient(135deg, var(--navy) 0%, #2d5a8e 100%);
-    border-radius: 12px;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-
-  .upgrade-text h4 {
-    color: var(--white);
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .upgrade-text p {
-    color: rgba(255,255,255,0.6);
-    font-size: 13px;
-  }
-
-  .btn-upgrade {
-    background: var(--gold);
-    color: var(--white);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    white-space: nowrap;
-    text-decoration: none;
-    display: inline-block;
-  }
+  .btn-upgrade { background: var(--gold); color: var(--white); border: none; padding: 10px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; text-decoration: none; display: inline-block; }
 
   /* Loading */
-  .loading-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(26,58,92,0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    display: none;
-  }
-
+  .loading-overlay { position: fixed; inset: 0; background: rgba(26,58,92,0.8); display: none; align-items: center; justify-content: center; z-index: 1000; }
   .loading-overlay.show { display: flex; }
-
-  .loading-spinner {
-    text-align: center;
-    color: var(--white);
-  }
-
-  .spinner {
-    width: 48px; height: 48px;
-    border: 3px solid rgba(255,255,255,0.2);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 16px;
-  }
-
+  .loading-spinner { text-align: center; color: var(--white); }
+  .spinner { width: 48px; height: 48px; border: 3px solid rgba(255,255,255,0.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  .loading-spinner p {
-    font-size: 14px;
-    color: rgba(255,255,255,0.7);
-  }
+  .loading-spinner p { font-size: 14px; color: rgba(255,255,255,0.7); }
 
   /* Responsive */
   @media (max-width: 768px) {
@@ -1081,97 +205,22 @@
   }
 
   /* Modal Styles */
-  .modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-    padding: 20px;
-  }
-
-  .modal-content {
-    background: white;
-    border-radius: 12px;
-    padding: 40px;
-    max-width: 700px;
-    width: 100%;
-    position: relative;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  }
-
-  .modal-close {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: #666;
-  }
-
-  .modal-close:hover {
-    color: #333;
-  }
-
-  .modal-content h2 {
-    color: var(--navy);
-    margin-bottom: 10px;
-    font-size: 24px;
-  }
-
-  .modal-content h3 {
-    color: var(--navy);
-    margin-top: 20px;
-    margin-bottom: 10px;
-    font-size: 16px;
-  }
-
-  .modal-content h4 {
-    color: var(--navy);
-    margin-top: 15px;
-    margin-bottom: 8px;
-    font-size: 14px;
-  }
-
-  .modal-content p, .modal-content ul {
-    color: #333;
-    line-height: 1.6;
-    font-size: 14px;
-  }
-
-  .modal-content ul {
-    margin-left: 20px;
-  }
-
-  .modal-content ul li {
-    margin-bottom: 8px;
-  }
-
-  .modal-content a {
-    color: var(--gold-light);
-    text-decoration: none;
-  }
-
-  .modal-content a:hover {
-    text-decoration: underline;
-  }
-
+  .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+  .modal-content { background: white; border-radius: 12px; padding: 40px; max-width: 700px; width: 100%; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+  .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666; }
+  .modal-close:hover { color: #333; }
+  .modal-content h2 { color: var(--navy); margin-bottom: 10px; font-size: 24px; }
+  .modal-content h3 { color: var(--navy); margin-top: 20px; margin-bottom: 10px; font-size: 16px; }
+  .modal-content h4 { color: var(--navy); margin-top: 15px; margin-bottom: 8px; font-size: 14px; }
+  .modal-content p, .modal-content ul { color: #333; line-height: 1.6; font-size: 14px; }
+  .modal-content ul { margin-left: 20px; }
+  .modal-content ul li { margin-bottom: 8px; }
+  .modal-content a { color: var(--gold-light); text-decoration: none; }
+  .modal-content a:hover { text-decoration: underline; }
   @media (max-width: 600px) {
-    .modal-content {
-      padding: 25px;
-    }
-    .modal-content h2 {
-      font-size: 20px;
-    }
+    .modal-content { padding: 25px; }
+    .modal-content h2 { font-size: 20px; }
   }
-
 </style>
 </head>
 <body>
@@ -1212,7 +261,7 @@
       </div>
       <button class="btn-primary" onclick="doLogin()">Accedi</button>
       <p style="text-align:center; margin-top:12px;">
-        <a href="#" onclick="doForgotPassword()" style="font-size:13px; color:#b8860b; text-decoration:none;">Hai dimenticato la password?</a>
+        <a href="#" onclick="doForgotPassword(); return false;" style="font-size:13px; color:#b8860b; text-decoration:none;">Hai dimenticato la password?</a>
       </p>
     </div>
 
@@ -1242,7 +291,7 @@
         <label>Password</label>
         <input type="password" id="reg-password" placeholder="Min. 8 caratteri">
       </div>
-      
+
       <div style="margin: 15px 0; padding: 16px; background: #f0f4f8; border-radius: 10px; border-left: 3px solid #B8860B;">
         <p style="font-weight: bold; color: #1A3A5C; margin-bottom: 4px; font-size:14px;">📋 Dati fiscali azienda</p>
         <p style="font-size:12px; color:#777; margin-bottom: 16px;">Facoltativi ora — richiesti al momento dell'attivazione del piano per la fatturazione elettronica.</p>
@@ -1278,22 +327,22 @@
           <p style="font-size:11px;color:#999;margin-top:4px;">La PEC è necessaria per ricevere le fatture elettroniche tramite SDI.</p>
         </div>
       </div>
-      
+
       <button class="btn-primary" onclick="doRegister()">Inizia prova gratuita (7 giorni)</button>
     </div>
 
     <div class="plans-preview">
-      <a class="plan-mini" href="https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08" target="_blank">
+      <a class="plan-mini" href="https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08" target="_blank" rel="noopener">
         <span class="plan-name">Starter</span>
         <span class="plan-price">€149</span>
         <span class="plan-period">al mese</span>
       </a>
-      <a class="plan-mini" href="https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07" target="_blank">
+      <a class="plan-mini" href="https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07" target="_blank" rel="noopener">
         <span class="plan-name">Professional</span>
         <span class="plan-price">€249</span>
         <span class="plan-period">al mese</span>
       </a>
-      <a class="plan-mini" href="https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06" target="_blank">
+      <a class="plan-mini" href="https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06" target="_blank" rel="noopener">
         <span class="plan-name">Business</span>
         <span class="plan-price">€399</span>
         <span class="plan-period">al mese</span>
@@ -1318,38 +367,38 @@
     <button class="modal-close" onclick="closeModal('terms-modal')">✕</button>
     <h2>Termini e Condizioni</h2>
     <p><strong>Ultimo aggiornamento: Giugno 2026</strong></p>
-    
+
     <h3>1. Accettazione dei Termini</h3>
     <p>L'accesso e l'utilizzo di Press AI ("Servizio") è condizionato all'accettazione di questi Termini e Condizioni. Se non accetti questi termini, non utilizzare il Servizio.</p>
-    
+
     <h3>2. Descrizione del Servizio</h3>
     <p>Press AI è una piattaforma SaaS (Software as a Service) che fornisce strumenti automatizzati per la generazione di comunicati stampa professionali destinati a piccole e medie imprese italiane.</p>
-    
+
     <h3>3. Registrazione e Account</h3>
     <p>Per accedere al Servizio, devi registrare un account fornendo informazioni accurate e complete. Sei responsabile di mantenere la riservatezza delle tue credenziali di accesso e di tutte le attività che avvengono con il tuo account.</p>
-    
+
     <h3>4. Piani di Abbonamento</h3>
     <p>Press AI offre un periodo di prova gratuito di 7 giorni, seguito da piani a pagamento mensili (Starter, Professional, Business). La fatturazione avviene tramite Stripe e le fatture sono generate automaticamente al momento del pagamento.</p>
-    
+
     <h3>5. Cancellazione e Rimborsi</h3>
     <p>Puoi cancellare il tuo abbonamento in qualsiasi momento. I rimborsi non sono previsti per periodi già pagati. La cancellazione avrà effetto alla fine del ciclo di fatturazione corrente.</p>
-    
+
     <h3>6. Limitazioni di Responsabilità</h3>
     <p>Il Servizio è fornito "così com'è" senza garanzie di alcun tipo. Media Comunikiamo non è responsabile per danni indiretti, incidentali, speciali o consequenziali derivanti dall'utilizzo o dall'impossibilità di utilizzare il Servizio.</p>
-    
+
     <h3>7. Contenuti Generati</h3>
     <p>I comunicati stampa generati rimangono di proprietà dell'utente. Media Comunikiamo non reclama diritti di proprietà intellettuale sui contenuti creati.</p>
-    
+
     <h3>8. Modifiche ai Termini</h3>
     <p>Media Comunikiamo si riserva il diritto di modificare questi termini in qualsiasi momento. Le modifiche entreranno in vigore immediatamente dopo la pubblicazione.</p>
-    
+
     <h3>9. Legge Applicabile</h3>
     <p>Questi termini sono regolati dalla legge italiana. Per controversie, il foro competente è quello di Milano.</p>
-    
+
     <p style="margin-top: 20px; text-align: center;">
       <strong>Media Comunikiamo</strong><br>
       P.IVA IT04489110967<br>
-      <a href="https://www.mediacomunikiamo.it" target="_blank">www.mediacomunikiamo.it</a>
+      <a href="https://www.mediacomunikiamo.it" target="_blank" rel="noopener">www.mediacomunikiamo.it</a>
     </p>
   </div>
 </div>
@@ -1360,12 +409,12 @@
     <button class="modal-close" onclick="closeModal('privacy-modal')">✕</button>
     <h2>Privacy Policy</h2>
     <p><strong>Ultimo aggiornamento: Giugno 2026</strong></p>
-    
+
     <h3>1. Titolare del Trattamento</h3>
     <p><strong>Media Comunikiamo S.R.L.</strong><br>
     P.IVA IT04489110967<br>
     Email: info@mediacomunikiamo.it</p>
-    
+
     <h3>2. Dati Personali Raccolti</h3>
     <p>In conformità al Regolamento (UE) 2016/679 (GDPR), raccogliamo i seguenti dati personali:</p>
     <ul style="margin-left: 20px;">
@@ -1378,7 +427,7 @@
       <li>Dati di navigazione e utilizzo del Servizio</li>
     </ul>
     <p style="margin-top:8px; font-size:13px; color:#555;">I dati fiscali sono obbligatori per l'emissione della fattura elettronica. Inseriscili subito per non dover tornare su questi dati al momento dell'attivazione del piano.</p>
-    
+
     <h3>3. Finalità del Trattamento</h3>
     <p>I dati personali sono trattati per le seguenti finalità:</p>
     <ul style="margin-left: 20px;">
@@ -1388,10 +437,10 @@
       <li>Miglioramento e sviluppo del Servizio</li>
       <li>Adempimento degli obblighi legali</li>
     </ul>
-    
+
     <h3>4. Base Giuridica</h3>
     <p>Il trattamento si basa su: (a) esecuzione del contratto; (b) adempimento di obblighi legali; (c) interesse legittimo della società.</p>
-    
+
     <h3>5. Destinatari dei Dati</h3>
     <p>I dati possono essere condivisi con:</p>
     <ul style="margin-left: 20px;">
@@ -1401,16 +450,16 @@
       <li><strong>Resend</strong> - per l'invio delle email</li>
       <li><strong>Anthropic (Claude)</strong> - per la generazione dei comunicati stampa</li>
     </ul>
-    
+
     <h3>6. Conservazione dei Dati</h3>
     <p>I dati personali sono conservati per tutta la durata dell'abbonamento e per 5 anni dopo la sua conclusione, per esigenze fiscali e legali.</p>
-    
+
     <h3>7. Diritti dell'Interessato</h3>
     <p>Hai il diritto di: accesso, rettifica, cancellazione, limitazione, portabilità, opposizione al trattamento. Per esercitare questi diritti, contatta: info@mediacomunikiamo.it</p>
-    
+
     <h3>8. Reclami</h3>
     <p>Puoi presentare un reclamo presso l'Autorità Garante per la Protezione dei Dati Personali (Garante Privacy): www.garanteprivacy.it</p>
-    
+
     <p style="margin-top: 20px; text-align: center;">
       <strong>Media Comunikiamo</strong><br>
       P.IVA IT04489110967
@@ -1424,34 +473,34 @@
     <button class="modal-close" onclick="closeModal('cookies-modal')">✕</button>
     <h2>Cookie Policy</h2>
     <p><strong>Ultimo aggiornamento: Giugno 2026</strong></p>
-    
+
     <h3>1. Cosa sono i Cookie</h3>
     <p>I cookie sono piccoli file di testo che i siti web memorizzano sul dispositivo dell'utente. Sono utilizzati per ricordare preferenze, tracciare l'utilizzo e migliorare l'esperienza utente.</p>
-    
+
     <h3>2. Cookie Utilizzati da Press AI</h3>
-    
+
     <h4>Cookie Tecnici (Necessari)</h4>
     <ul style="margin-left: 20px;">
       <li><strong>sb-session</strong> (Supabase) - Gestione della sessione autenticata</li>
       <li><strong>sb-provider-token</strong> (Supabase) - Token di autenticazione</li>
       <li>Cookie di sessione per il corretto funzionamento del Servizio</li>
     </ul>
-    
+
     <h4>Cookie Analytics (Facoltativo)</h4>
     <ul style="margin-left: 20px;">
       <li>Cookie di Google Analytics (se abilitati) per l'analisi dell'utilizzo</li>
     </ul>
-    
+
     <h3>3. Cookie di Terze Parti</h3>
     <p>Press AI utilizza servizi di terze parti che possono installare cookie:</p>
     <ul style="margin-left: 20px;">
       <li><strong>Stripe</strong> - per la gestione sicura dei pagamenti</li>
       <li><strong>Supabase</strong> - per l'autenticazione e il database</li>
     </ul>
-    
+
     <h3>4. Consenso ai Cookie</h3>
     <p>L'utilizzo di Press AI implica l'accettazione dei cookie tecnici (necessari per il funzionamento). I cookie analytics e di profilazione richiedono il tuo consenso esplicito.</p>
-    
+
     <h3>5. Come Gestire i Cookie</h3>
     <p>Puoi gestire i cookie dalle impostazioni del tuo browser:</p>
     <ul style="margin-left: 20px;">
@@ -1460,10 +509,10 @@
       <li>Safari: Preferenze → Privacy</li>
       <li>Edge: Impostazioni → Privacy</li>
     </ul>
-    
+
     <h3>6. Disabilitazione dei Cookie</h3>
     <p>Se disabiliti i cookie tecnici, potresti non essere in grado di accedere al Servizio correttamente.</p>
-    
+
     <p style="margin-top: 20px; text-align: center;">
       <strong>Media Comunikiamo</strong><br>
       P.IVA IT04489110967
@@ -1471,50 +520,51 @@
   </div>
 </div>
 
-<!-- ===== APP PAGE ===== -->
-  <!-- OVERLAY TRIAL SCADUTO -->
-  <div id="trial-expired-overlay" style="display:none; position:fixed; inset:0; background:rgba(26,58,92,0.97); z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:24px;">
-    <div style="max-width:680px; width:100%; text-align:center;">
-      <div style="font-size:48px; margin-bottom:16px;">⏰</div>
-      <h2 style="color:#f7f3ec; font-family:'Playfair Display',serif; font-size:28px; margin-bottom:12px;">La tua prova gratuita è scaduta</h2>
-      <p style="color:rgba(255,255,255,0.7); font-size:15px; margin-bottom:32px;">Scegli il piano più adatto alla tua azienda per continuare a generare comunicati stampa professionali.</p>
-      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-        <a href="https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08" target="_blank" style="background:#1a3a5c; border:2px solid #b8860b; border-radius:12px; padding:24px 20px; min-width:180px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:8px; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
-          <span style="color:#c9a84c; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Starter</span>
-          <span style="color:#f7f3ec; font-size:32px; font-weight:700; font-family:'Playfair Display',serif;">€149</span>
-          <span style="color:rgba(255,255,255,0.5); font-size:12px;">al mese</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">2 comunicati/mese — 1 utente</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px; margin-top:2px;">✓ Flusso editoriale in 4 fasi</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Email giornalisti per settore</span>
-          <span style="background:#b8860b; color:#fff; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:600; margin-top:12px;">Acquista →</span>
-        </a>
-        <a href="https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07" target="_blank" style="background:#1a3a5c; border:2px solid #c9a84c; border-radius:12px; padding:24px 20px; min-width:180px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:8px; position:relative; transform:scale(1.05); box-shadow:0 8px 32px rgba(184,134,11,0.3);" onmouseover="this.style.transform='scale(1.05) translateY(-4px)'" onmouseout="this.style.transform='scale(1.05)'">
-          <span style="position:absolute; top:-12px; background:#c9a84c; color:#1a3a5c; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; text-transform:uppercase; letter-spacing:1px;">Più scelto</span>
-          <span style="color:#c9a84c; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Professional</span>
-          <span style="color:#f7f3ec; font-size:32px; font-weight:700; font-family:'Playfair Display',serif;">€249</span>
-          <span style="color:rgba(255,255,255,0.5); font-size:12px;">al mese</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">5 comunicati/mese</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px; margin-top:2px;">✓ Flusso editoriale in 4 fasi</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Email + telefono redazioni</span>
-          <span style="background:#b8860b; color:#fff; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:600; margin-top:12px;">Acquista →</span>
-        </a>
-        <a href="https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06" target="_blank" style="background:#1a3a5c; border:2px solid #b8860b; border-radius:12px; padding:24px 20px; min-width:180px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:8px; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
-          <span style="color:#c9a84c; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Business</span>
-          <span style="color:#f7f3ec; font-size:32px; font-weight:700; font-family:'Playfair Display',serif;">€399</span>
-          <span style="color:rgba(255,255,255,0.5); font-size:12px;">al mese</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">10 comunicati/mese — 1 utente</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px; margin-top:2px;">✓ Flusso editoriale in 4 fasi</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Email selezionate per angolo giornalistico</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Media monitoring post-invio</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Numeri telefonici redazioni</span>
-          <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Archivio illimitato + Supporto prioritario</span>
-          <span style="background:#b8860b; color:#fff; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:600; margin-top:12px;">Acquista →</span>
-        </a>
-      </div>
-      <p style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:24px;">Dopo l'acquisto riceverai un'email di conferma. Il tuo account verrà attivato automaticamente.</p>
+<!-- OVERLAY TRIAL SCADUTO -->
+<div id="trial-expired-overlay" style="display:none; position:fixed; inset:0; background:rgba(26,58,92,0.97); z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:24px; overflow-y:auto;">
+  <div style="max-width:680px; width:100%; text-align:center;">
+    <div style="font-size:48px; margin-bottom:16px;">⏰</div>
+    <h2 style="color:#f7f3ec; font-family:'Playfair Display',serif; font-size:28px; margin-bottom:12px;">La tua prova gratuita è scaduta</h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:15px; margin-bottom:32px;">Scegli il piano più adatto alla tua azienda per continuare a generare comunicati stampa professionali.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a data-plan="starter" href="https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08" target="_blank" rel="noopener" style="background:#1a3a5c; border:2px solid #b8860b; border-radius:12px; padding:24px 20px; min-width:180px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:8px; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <span style="color:#c9a84c; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Starter</span>
+        <span style="color:#f7f3ec; font-size:32px; font-weight:700; font-family:'Playfair Display',serif;">€149</span>
+        <span style="color:rgba(255,255,255,0.5); font-size:12px;">al mese</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">2 comunicati/mese — 1 utente</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px; margin-top:2px;">✓ Flusso editoriale in 4 fasi</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Email giornalisti per settore</span>
+        <span style="background:#b8860b; color:#fff; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:600; margin-top:12px;">Acquista →</span>
+      </a>
+      <a data-plan="professional" href="https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07" target="_blank" rel="noopener" style="background:#1a3a5c; border:2px solid #c9a84c; border-radius:12px; padding:24px 20px; min-width:180px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:8px; position:relative; transform:scale(1.05); box-shadow:0 8px 32px rgba(184,134,11,0.3);" onmouseover="this.style.transform='scale(1.05) translateY(-4px)'" onmouseout="this.style.transform='scale(1.05)'">
+        <span style="position:absolute; top:-12px; background:#c9a84c; color:#1a3a5c; font-size:11px; font-weight:700; padding:4px 12px; border-radius:20px; text-transform:uppercase; letter-spacing:1px;">Più scelto</span>
+        <span style="color:#c9a84c; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Professional</span>
+        <span style="color:#f7f3ec; font-size:32px; font-weight:700; font-family:'Playfair Display',serif;">€249</span>
+        <span style="color:rgba(255,255,255,0.5); font-size:12px;">al mese</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">5 comunicati/mese</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px; margin-top:2px;">✓ Flusso editoriale in 4 fasi</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Email + telefono redazioni</span>
+        <span style="background:#b8860b; color:#fff; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:600; margin-top:12px;">Acquista →</span>
+      </a>
+      <a data-plan="business" href="https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06" target="_blank" rel="noopener" style="background:#1a3a5c; border:2px solid #b8860b; border-radius:12px; padding:24px 20px; min-width:180px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:8px; transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <span style="color:#c9a84c; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Business</span>
+        <span style="color:#f7f3ec; font-size:32px; font-weight:700; font-family:'Playfair Display',serif;">€399</span>
+        <span style="color:rgba(255,255,255,0.5); font-size:12px;">al mese</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px;">10 comunicati/mese — 1 utente</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px; margin-top:2px;">✓ Flusso editoriale in 4 fasi</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Email selezionate per angolo giornalistico</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Media monitoring post-invio</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Numeri telefonici redazioni</span>
+        <span style="color:rgba(255,255,255,0.7); font-size:12px; text-align:left; width:100%; padding-left:4px;">✓ Archivio illimitato + Supporto prioritario</span>
+        <span style="background:#b8860b; color:#fff; padding:10px 24px; border-radius:6px; font-size:14px; font-weight:600; margin-top:12px;">Acquista →</span>
+      </a>
     </div>
+    <p style="color:rgba(255,255,255,0.4); font-size:12px; margin-top:24px;">Dopo l'acquisto riceverai un'email di conferma. Il tuo account verrà attivato automaticamente.</p>
+    <button onclick="doLogout()" style="margin-top:16px; background:none; border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.7); padding:8px 20px; border-radius:6px; cursor:pointer; font-family:inherit; font-size:13px;">Esci</button>
   </div>
+</div>
 
+<!-- ===== APP PAGE ===== -->
 <div class="page" id="page-app">
 
   <!-- Trial banner (shown only during trial) -->
@@ -1523,7 +573,7 @@
       <h4>🎁 Prova gratuita attiva</h4>
       <p id="trial-countdown">Ti restano 7 giorni e 2 comunicati gratuiti</p>
     </div>
-    <a href="#" class="btn-upgrade" onclick="document.getElementById('plans-banner').scrollIntoView({behavior:'smooth'}); return false;">Scegli il piano →</a>
+    <a href="#" class="btn-upgrade" onclick="showUpgradePlans(); return false;">Scegli il piano →</a>
   </div>
 
   <!-- Header -->
@@ -1565,12 +615,12 @@
         </div>
       </div>
 
-      <!-- Admin section (solo per admin) -->
+      <!-- Link al pannello admin (visibile solo agli amministratori; il controllo vero è sul server) -->
       <div class="sidebar-section" id="admin-section" style="display:none;">
         <div class="sidebar-title" style="color:#c0392b;">⚙️ Admin</div>
-        <button class="nav-item" onclick="showView('admin')" style="color:#c0392b;">
-          <span class="icon">👥</span> Gestione utenti
-        </button>
+        <a class="nav-item" href="/admin.html" style="color:#c0392b;">
+          <span class="icon">👥</span> Pannello admin
+        </a>
       </div>
     </aside>
 
@@ -1593,7 +643,7 @@
             <div class="stat-value" id="stat-total">0</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Inviati questo mese</div>
+            <div class="stat-label">Creati questo mese</div>
             <div class="stat-value" id="stat-month">0</div>
           </div>
           <div class="stat-card">
@@ -1619,33 +669,33 @@
             <p style="color:rgba(255,255,255,0.6); font-size:13px;" id="plans-banner-subtitle">Accedi a tutti i comunicati e al database di 282 testate italiane</p>
           </div>
           <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-            <a href="https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08" target="_blank" id="plan-card-starter" style="background:rgba(255,255,255,0.07); border:1px solid rgba(184,134,11,0.4); border-radius:10px; padding:18px 16px; min-width:160px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; max-width:200px;">
+            <a data-plan="starter" href="https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08" target="_blank" rel="noopener" id="plan-card-starter" style="background:rgba(255,255,255,0.07); border:1px solid rgba(184,134,11,0.4); border-radius:10px; padding:18px 16px; min-width:160px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; max-width:200px;">
               <span style="color:#c9a84c; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Starter</span>
               <span style="color:#f7f3ec; font-size:26px; font-weight:700; font-family:'Playfair Display',serif;">€149</span>
               <span style="color:rgba(255,255,255,0.4); font-size:11px; margin-bottom:6px;">al mese</span>
               <span style="color:rgba(255,255,255,0.7); font-size:12px;">2 comunicati/mese</span>
               <span style="color:rgba(255,255,255,0.7); font-size:12px;">Email giornalisti</span>
-              <span style="background:#b8860b; color:#fff; padding:8px 18px; border-radius:5px; font-size:12px; font-weight:600; margin-top:10px; display:block;">Attiva →</span>
+              <span class="plan-cta" style="background:#b8860b; color:#fff; padding:8px 18px; border-radius:5px; font-size:12px; font-weight:600; margin-top:10px; display:block;">Attiva →</span>
             </a>
-            <a href="https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07" target="_blank" id="plan-card-professional" style="background:rgba(184,134,11,0.12); border:2px solid #c9a84c; border-radius:10px; padding:18px 16px; min-width:160px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; max-width:200px; position:relative;">
+            <a data-plan="professional" href="https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07" target="_blank" rel="noopener" id="plan-card-professional" style="background:rgba(184,134,11,0.12); border:2px solid #c9a84c; border-radius:10px; padding:18px 16px; min-width:160px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; max-width:200px; position:relative;">
               <span style="position:absolute; top:-10px; background:#c9a84c; color:#1a3a5c; font-size:10px; font-weight:700; padding:3px 10px; border-radius:20px; text-transform:uppercase;">Più scelto</span>
               <span style="color:#c9a84c; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Professional</span>
               <span style="color:#f7f3ec; font-size:26px; font-weight:700; font-family:'Playfair Display',serif;">€249</span>
               <span style="color:rgba(255,255,255,0.4); font-size:11px; margin-bottom:6px;">al mese</span>
               <span style="color:rgba(255,255,255,0.7); font-size:12px;">5 comunicati/mese</span>
               <span style="color:rgba(255,255,255,0.7); font-size:12px;">Email + telefono</span>
-              <span style="background:#b8860b; color:#fff; padding:8px 18px; border-radius:5px; font-size:12px; font-weight:600; margin-top:10px; display:block;">Attiva →</span>
+              <span class="plan-cta" style="background:#b8860b; color:#fff; padding:8px 18px; border-radius:5px; font-size:12px; font-weight:600; margin-top:10px; display:block;">Attiva →</span>
             </a>
-            <a href="https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06" target="_blank" id="plan-card-business" style="background:rgba(255,255,255,0.07); border:1px solid rgba(184,134,11,0.4); border-radius:10px; padding:18px 16px; min-width:160px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; max-width:200px;">
+            <a data-plan="business" href="https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06" target="_blank" rel="noopener" id="plan-card-business" style="background:rgba(255,255,255,0.07); border:1px solid rgba(184,134,11,0.4); border-radius:10px; padding:18px 16px; min-width:160px; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; max-width:200px;">
               <span style="color:#c9a84c; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Business</span>
               <span style="color:#f7f3ec; font-size:26px; font-weight:700; font-family:'Playfair Display',serif;">€399</span>
               <span style="color:rgba(255,255,255,0.4); font-size:11px; margin-bottom:6px;">al mese</span>
               <span style="color:rgba(255,255,255,0.7); font-size:12px;">10 comunicati/mese</span>
               <span style="color:rgba(255,255,255,0.7); font-size:12px;">Email + tel + rassegna</span>
-              <span style="background:#b8860b; color:#fff; padding:8px 18px; border-radius:5px; font-size:12px; font-weight:600; margin-top:10px; display:block;">Attiva →</span>
+              <span class="plan-cta" style="background:#b8860b; color:#fff; padding:8px 18px; border-radius:5px; font-size:12px; font-weight:600; margin-top:10px; display:block;">Attiva →</span>
             </a>
           </div>
-          <p style="color:rgba(255,255,255,0.35); font-size:11px; text-align:center; margin-top:16px;">Pagamento sicuro tramite Stripe · Fattura elettronica automatica · Disdici quando vuoi</p>
+          <p style="color:rgba(255,255,255,0.35); font-size:11px; text-align:center; margin-top:16px;">Pagamento sicuro tramite Stripe · Disdici quando vuoi</p>
         </div>
 
       </div>
@@ -1729,26 +779,25 @@
         </div>
       </div>
 
-      <!-- ADMIN VIEW -->
-      <div class="view" id="view-admin">
-        <div class="generator-header">
-          <h2>⚙️ Pannello Admin</h2>
-          <p>Gestione utenti Press AI — accesso riservato.</p>
-        </div>
-        <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
-          <input type="text" id="admin-search" placeholder="Cerca per email o azienda..." style="padding:10px 14px; border:1px solid var(--border); border-radius:8px; font-family:inherit; font-size:14px; flex:1; min-width:200px;" oninput="adminFilterUsers()">
-          <button onclick="adminLoadUsers()" style="background:var(--navy); color:white; border:none; padding:10px 18px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px;">🔄 Aggiorna</button>
-        </div>
-        <div id="admin-users-list" style="display:flex; flex-direction:column; gap:12px;">
-          <p style="color:var(--text-muted);">Caricamento utenti...</p>
-        </div>
-        <div id="admin-audit-log" style="margin-top:32px;">
-          <h3 style="font-size:15px; color:var(--navy); margin-bottom:12px;">📋 Audit Log (ultime azioni admin)</h3>
-          <div id="audit-log-list" style="font-size:12px; color:var(--text-muted); font-family:monospace; background:#f5f5f5; padding:12px; border-radius:8px; max-height:200px; overflow-y:auto;"></div>
-        </div>
-      </div>
-
     </main>
+  </div>
+</div>
+
+<!-- MODALE RESET PASSWORD -->
+<div id="modal-reset-password" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#1a3a5c; border-radius:16px; padding:40px; max-width:400px; width:90%; text-align:center;">
+    <h2 style="color:#b8860b; margin-bottom:8px;">🔐 Nuova password</h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:14px; margin-bottom:24px;">Scegli una nuova password per accedere a Press AI</p>
+    <div style="margin-bottom:16px; text-align:left;">
+      <label style="font-size:13px; color:rgba(255,255,255,0.6); display:block; margin-bottom:6px;">Nuova password</label>
+      <input type="password" id="new-password" placeholder="Min. 8 caratteri" style="width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; font-size:14px;">
+    </div>
+    <div style="margin-bottom:20px; text-align:left;">
+      <label style="font-size:13px; color:rgba(255,255,255,0.6); display:block; margin-bottom:6px;">Conferma password</label>
+      <input type="password" id="confirm-password" placeholder="Ripeti la password" style="width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; font-size:14px;">
+    </div>
+    <p id="reset-password-msg" style="font-size:13px; margin-bottom:16px; min-height:20px;"></p>
+    <button onclick="doResetPassword()" style="width:100%; padding:14px; background:#b8860b; border:none; border-radius:10px; color:white; font-size:15px; font-weight:700; cursor:pointer;">Salva nuova password</button>
   </div>
 </div>
 
@@ -1757,31 +806,19 @@
 const SUPABASE_URL = 'https://mvqgonxzhwsfmanvoxpn.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12cWdvbnh6aHdzZm1hbnZveHBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NDcyNDcsImV4cCI6MjA5MTEyMzI0N30.TZI7XuiDJqfPR8CcGVzPyzvJrNT5y-bggPYg0_L0WSI';
 
-// RIMOSSA LA API KEY ANTROPIC - ORA È SICURA NEL BACKEND!
-
 const STRIPE_LINKS = {
   starter: 'https://buy.stripe.com/cNi7sK2UOc9HaHZgqt1ZS08',
   professional: 'https://buy.stripe.com/8x2dR8eDw2z76rJ3DH1ZS07',
   business: 'https://buy.stripe.com/4gM14mangc9H3fx2zD1ZS06'
 };
 
-const PLAN_CREDITS = { 
-  trial: 2,
-  starter: 2, 
-  professional: 10, 
-  business: 999 
-};
+// Comunicati al mese per piano (la regola vera è sul server: qui serve solo per mostrarli)
+const PLAN_CREDITS = { trial: 2, starter: 2, professional: 5, business: 10 };
 
-const MEDIA_OUTLETS = [
-  { name: 'ANSA', email: 'redazione@ansa.it', phone: '+39 06 677881' },
-  { name: 'Il Sole 24 Ore', email: 'redazione@ilsole24ore.com', phone: '+39 02 3022 4650' },
-  { name: 'Corriere della Sera', email: 'economia@corriere.it', phone: '+39 02 6339' },
-  { name: 'La Repubblica', email: 'redazione.economia@repubblica.it', phone: '+39 06 49821' },
-  { name: 'Milano Finanza', email: 'redazione@milanofinanza.it', phone: '+39 02 58219 1' },
-  { name: 'Il Giornale', email: 'redazione@ilgiornale.it', phone: '+39 02 85661' },
-  { name: 'AGI', email: 'redazione@agi.it', phone: '+39 06 37352' },
-  { name: 'AdnKronos', email: 'redazione@adnkronos.com', phone: '+39 06 577861' }
-];
+// Serve solo per mostrare il link al pannello admin: il controllo vero lo fa il server
+const ADMIN_EMAILS = ['sandramanzi@mediacomunikiamo.it', 'sandramanzi@outlook.it'];
+
+const SETTORI = ['Cosmetica', 'Food', 'Manifatturiero', 'Marketing', 'Packaging', 'Retail', 'Wellness', 'Tech', 'Moda', 'Arredamento', 'Sostenibilità', 'Logistica', 'Hospitality', 'Farmaceutico', 'Automotive', 'Pet Care'];
 
 // ===== SUPABASE INIT =====
 const { createClient } = supabase;
@@ -1790,99 +827,90 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // ===== STATE =====
 let currentUser = null;
 let currentPlan = 'trial';
+let creditsUsed = 0;
 let chatHistory = [];
 let currentPhase = 1;
 let uploadedFiles = [];
 let trialEndDate = null;
 let isTrialActive = false;
+let releases = [];
+let chatBusy = false;
 
-// ===== SYSTEM PROMPT =====
-function buildSystemPrompt() {
-  const meta = currentUser?.user_metadata || {};
-  const company = meta.company_name || 'L\'azienda';
-  const pressContact = meta.press_contact || company;
-  const phone = meta.phone || '';
-  const email = currentUser?.email || '';
-  const website = meta.website || '';
+// ===== UTILS =====
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = (text === null || text === undefined) ? '' : String(text);
+  return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
-  const contactsBlock = `
-BLOCCO CONTATTI STAMPA (obbligatorio in fondo ad ogni comunicato):
----
-Per informazioni:
-${pressContact}
-${phone ? `Tel: ${phone}` : ''}
-${email ? `Email: ${email}` : ''}
-${website ? `Web: ${website}` : ''}
-###
----`;
+function urlSicuro(u) {
+  try {
+    const x = new URL(u);
+    return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : '#';
+  } catch (e) { return '#'; }
+}
 
-  return `Sei il motore editoriale di Press AI. Scrivi comunicati stampa come li scriverebbe un GIORNALISTA PROFESSIONISTA della cronaca economica italiana - mai come un marketer o una startup.
+function isAdmin() {
+  return !!(currentUser && ADMIN_EMAILS.includes((currentUser.email || '').toLowerCase()));
+}
 
-FASI OPERATIVE:
-1. FILTRO NOTIZIA: verifica che ci sia una notizia reale (non promozionale). Se non c'è una notizia vera, blocca e fai domande per trovarne una.
-2. INTERVISTA: fai domande per estrarre dettagli concreti, verificabili, con dati precisi (fatturato, n. dipendenti, date, %)
-3. ANGOLI EDITORIALI: proponi 3 angoli giornalistici distinti. L'utente ne sceglie UNO.
-4. REDAZIONE: scrivi SOLO il comunicato dell'angolo scelto
+async function getToken() {
+  const { data: { session } } = await sb.auth.getSession();
+  return session ? session.access_token : null;
+}
 
-STRUTTURA OBBLIGATORIA DEL COMUNICATO:
-- Testata mittente + ruolo redattore
-- COMUNICATO STAMPA (in grassetto)
-- TITOLO (in grassetto, max 12 parole, notizia non claim)
-- Occhiello descrittivo in corsivo
-- Dateline: CITTÀ (PROV), giorno mese anno –
-- Lead: chi, cosa, quando, dove, perché (1 paragrafo)
-- Sviluppo: 3-4 paragrafi con dati concreti
-- Almeno 1 citazione diretta sobria della fonte
-- Contesto settoriale con dato esterno verificabile (fonte terza: Istat, Osservatorio Politecnico, Eurostat, ecc.)
-- Boilerplate "Chi è [Azienda]" (2-3 righe)
-${contactsBlock}
+function showMsg(msg, type) {
+  const el = document.getElementById('login-msg');
+  el.innerHTML = `<div class="msg ${type === 'success' ? 'success' : 'error'}">${escapeHtml(msg)}</div>`;
+}
 
-TONO GIORNALISTICO OBBLIGATORIO:
-- Scrivi come Il Sole 24 Ore o ANSA, non come TechCrunch
-- Stile: cronaca economica italiana, neutrale, fattuale
-- Nessun entusiasmo artificiale, nessuna retorica da pitch
-- I claim non verificabili ("prima azienda italiana a...") vanno attribuiti esplicitamente alla fonte: "secondo la founder..." oppure eliminati
+function showLoading(show) {
+  const overlay = document.getElementById('loading');
+  if (show) overlay.classList.add('show');
+  else overlay.classList.remove('show');
+}
 
-PAROLE ASSOLUTAMENTE VIETATE:
-❌ rivoluziona/rivoluzionario
-❌ democratizza/democratizzare
-❌ scalabile/scalabilità
-❌ game changer / disruptivo / breakthrough
-❌ innovazione consolidata / sfida vinta
-❌ ecosistema digitale / next-level / cutting-edge
-❌ Finalmente / Oggi più che mai / Siamo orgogliosi
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) modal.style.display = 'flex';
+}
 
-OBBLIGATORIO IN OGNI COMUNICATO:
-✅ Dati concreti: fatturati, numeri, date precise, percentuali
-✅ Contesto settoriale con fonte terza verificabile
-✅ Citazioni dirette sobrie (mai autocelebrative)
-✅ Boilerplate aziendale
-✅ Blocco contatti stampa in fondo
-✅ Simbolo ### di chiusura
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) modal.style.display = 'none';
+}
 
-DOPO IL COMUNICATO:
-- NON aggiungere auguri ("Buona fortuna", "In bocca al lupo")
-- NON usare emoji 🚀
-- Termina SEMPRE con il blocco contatti e ###
+window.addEventListener('click', function(event) {
+  if (event.target.classList && event.target.classList.contains('modal')) {
+    event.target.style.display = 'none';
+  }
+});
 
-REGOLA ANTI-FUFFA:
-Se il comunicato suona come una brochure aziendale → RISCRIVI in stile cronaca
-Se useresti un'esclamazione → TOGLILA
-Se una frase inizia con "Finalmente" o "Oggi più che mai" → CANCELLALA
+// ===== LINK DI PAGAMENTO: includono l'identificativo dell'account =====
+function stripeUrl(plan) {
+  const base = STRIPE_LINKS[plan];
+  if (!base) return '#';
+  if (!currentUser) return base;
+  const params = new URLSearchParams({
+    client_reference_id: currentUser.id,
+    prefilled_email: currentUser.email || ''
+  });
+  return base + '?' + params.toString();
+}
 
-Scrivi come scrivono i giornalisti professionisti italiani con 20 anni di esperienza in redazioni economiche.`;
+function aggiornaLinkStripe() {
+  document.querySelectorAll('a[data-plan]').forEach(a => {
+    a.href = stripeUrl(a.dataset.plan);
+  });
 }
 
 // ===== GESTIONE RECUPERO PASSWORD =====
-// Controlla se l'URL contiene un token di recupero password
 async function checkPasswordRecovery() {
   const hash = window.location.hash;
   if (hash && hash.includes('type=recovery')) {
-    // Mostra il modale per impostare la nuova password
     document.getElementById('modal-reset-password').style.display = 'flex';
     return true;
   }
-  // Controlla anche i parametri query (Supabase v2)
   const params = new URLSearchParams(window.location.search);
   if (params.get('type') === 'recovery') {
     document.getElementById('modal-reset-password').style.display = 'flex';
@@ -1923,25 +951,20 @@ async function doResetPassword() {
 
 // ===== AUTH =====
 async function init() {
-  // Controlla prima se è un link di recupero password
   const isRecovery = await checkPasswordRecovery();
   if (isRecovery) return;
   const { data: { session } } = await sb.auth.getSession();
   if (session) {
     currentUser = session.user;
-    await loadUserPlan();
-    // Blocca accesso se trial già completato e non ha piano pagato
-    const meta = currentUser.user_metadata || {};
-    if (meta.trial_completed && (!meta.plan || meta.plan === 'trial')) {
-      showApp();
-      document.getElementById('trial-expired-overlay').style.display = 'flex';
-      document.querySelectorAll('.nav-item, .btn-new, #btn-new-dashboard').forEach(el => el.disabled = true);
-      return;
-    }
-    checkTrialStatus();
-    showApp();
-    loadReleasesFromSupabase();
+    await avviaApp();
   }
+}
+
+async function avviaApp() {
+  const ok = await loadUserPlan();
+  if (!ok) return;
+  showApp();
+  await loadReleasesFromSupabase();
 }
 
 async function doForgotPassword() {
@@ -1971,23 +994,14 @@ async function doLogin() {
 
   if (error) return showMsg('Credenziali non valide. Controlla email e password.', 'error');
   currentUser = data.user;
-  await loadUserPlan();
-  // Blocca accesso se trial completato senza piano pagato
-  const meta = currentUser.user_metadata || {};
-  if (meta.trial_completed && (!meta.plan || meta.plan === 'trial')) {
-    showApp();
-    document.getElementById('trial-expired-overlay').style.display = 'flex';
-    document.querySelectorAll('.nav-item, .btn-new, #btn-new-dashboard').forEach(el => el.disabled = true);
-    return;
-  }
-  checkTrialStatus();
-  showApp();
-  loadReleasesFromSupabase();
+  showLoading(true);
+  await avviaApp();
+  showLoading(false);
 }
 
 // Validazione P.IVA italiana (algoritmo ufficiale checksum)
 function validaPartitaIVA(piva) {
-  piva = piva.replace(/[^0-9]/g, ''); // rimuove tutto tranne cifre
+  piva = piva.replace(/[^0-9]/g, '');
   if (piva.length !== 11) return false;
   let s = 0;
   for (let i = 0; i < 11; i++) {
@@ -2009,1028 +1023,15 @@ async function doRegister() {
   const website = document.getElementById('reg-website').value.trim();
   const pressContact = document.getElementById('reg-press-contact').value.trim();
   const password = document.getElementById('reg-password').value;
-  
-  // Dati fiscali (obbligatori)
+
   const piva = document.getElementById('reg-piva').value.trim().replace(/^IT/i, '');
   const ragione = document.getElementById('reg-ragione').value.trim();
   const indirizzo = document.getElementById('reg-indirizzo').value.trim();
   const city = document.getElementById('reg-city').value.trim();
   const provincia = document.getElementById('reg-provincia').value.trim();
   const cap = document.getElementById('reg-cap').value.trim();
+  const pec = document.getElementById('reg-pec').value.trim();
 
   if (!company || !email || !phone || !password) return showMsg('Compila tutti i campi obbligatori: azienda, email, telefono e password.', 'error');
   if (password.length < 8) return showMsg('La password deve essere di almeno 8 caratteri.', 'error');
-
-  // Validazione P.IVA (solo se inserita)
-  if (piva && !validaPartitaIVA(piva)) return showMsg('Partita IVA non valida. Inserisci le 11 cifre senza prefisso IT (es. 01234567890).', 'error');
-
-  showLoading(true);
-  
-  const trialEnd = new Date();
-  trialEnd.setDate(trialEnd.getDate() + 7);
-  
-  // Usa la function server-side per salvare TUTTI i dati in profiles
-  const res = await fetch('/.netlify/functions/register-user', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      email, password,
-      company_name: company,
-      phone: phone,
-      website: website,
-      press_contact: pressContact || company,
-      p_iva: piva,
-      pec: document.getElementById('reg-pec')?.value.trim() || '',
-      ragione_sociale: ragione,
-      indirizzo: indirizzo,
-      city: city,
-      provincia: provincia,
-      cap: cap
-    })
-  });
-  const result = await res.json();
-  showLoading(false);
-
-  if (result.error) return showMsg(result.error, 'error');
-  showMsg('Account creato! Controlla la tua email per confermare, poi accedi per iniziare la prova gratuita di 7 giorni.', 'success');
-}
-
-async function doLogout() {
-  await sb.auth.signOut();
-  currentUser = null;
-  chatHistory = [];
-  uploadedFiles = [];
-  document.getElementById('page-app').classList.remove('active');
-  document.getElementById('page-login').classList.add('active');
-}
-
-async function loadUserPlan() {
-  const meta = currentUser.user_metadata || {};
-  currentPlan = meta.plan || 'trial';
-  trialEndDate = meta.trial_end_date ? new Date(meta.trial_end_date) : null;
-  isTrialActive = currentPlan === 'trial' && trialEndDate && trialEndDate > new Date();
-  
-  const creditsUsed = meta.credits_used || 0;
-  const planCredits = PLAN_CREDITS[currentPlan];
-  const remaining = planCredits === 999 ? '∞' : Math.max(0, planCredits - creditsUsed);
-
-  if (isTrialActive) {
-    document.getElementById('user-plan-badge').textContent = 'Prova Gratuita';
-    document.getElementById('user-plan-badge').classList.add('trial');
-    document.getElementById('trial-banner').style.display = 'flex';
-    document.getElementById('credits-label').textContent = 'Comunicati rimasti (trial)';
-    updateTrialCountdown();
-  } else {
-    document.getElementById('user-plan-badge').textContent = currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1);
-    document.getElementById('user-plan-badge').classList.remove('trial');
-    document.getElementById('trial-banner').style.display = 'none';
-    document.getElementById('credits-label').textContent = 'Comunicati rimasti';
-  }
-
-  document.getElementById('credits-display').textContent = remaining;
-  document.getElementById('stat-credits').textContent = remaining;
-
-  if (currentPlan === 'trial' && !isTrialActive) {
-    showTrialExpiredMessage();
-  }
-
-  const releases = getStoredReleases();
-  document.getElementById('stat-total').textContent = releases.length;
-  document.getElementById('stat-month').textContent = releases.filter(r => {
-    const d = new Date(r.date);
-    const now = new Date();
-    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-  }).length;
-
-  renderRecentList(releases);
-  renderArchive(releases);
-}
-
-function updateTrialCountdown() {
-  if (!isTrialActive || !trialEndDate) return;
-  
-  const now = new Date();
-  const daysLeft = Math.ceil((trialEndDate - now) / (1000 * 60 * 60 * 24));
-  const meta = currentUser.user_metadata || {};
-  const creditsUsed = meta.credits_used || 0;
-  const creditsLeft = Math.max(0, PLAN_CREDITS.trial - creditsUsed);
-  
-  document.getElementById('trial-countdown').textContent = 
-    `Ti restano ${daysLeft} giorni e ${creditsLeft} comunicati gratuiti`;
-}
-
-function checkTrialStatus() {
-  const meta = currentUser.user_metadata || {};
-  const creditsUsed = meta.credits_used || 0;
-  
-  if (currentPlan === 'trial') {
-    if (!isTrialActive) {
-      document.getElementById('btn-new-dashboard').disabled = true;
-      return;
-    }
-    if (creditsUsed >= PLAN_CREDITS.trial) {
-      document.getElementById('btn-new-dashboard').disabled = true;
-      showMsg('Hai esaurito i comunicati della prova gratuita. Acquista un piano per continuare.', 'error');
-    }
-  }
-}
-
-async function showTrialExpiredMessage() {
-  // Imposta flag trial_completed in Supabase per bloccare accesso anche con altra email
-  try {
-    await sb.auth.updateUser({ data: { trial_completed: true } });
-  } catch(e) { console.warn('Flag trial_completed:', e); }
-  // Mostra overlay bloccante
-  document.getElementById('trial-expired-overlay').style.display = 'flex';
-  // Disabilita tutti i pulsanti azione
-  document.querySelectorAll('.nav-item, .btn-new, #btn-new-dashboard').forEach(el => el.disabled = true);
-}
-
-function showUpgradePlans() {
-  // Ora porta direttamente al banner piani nella dashboard
-  showView('dashboard');
-  setTimeout(() => {
-    document.getElementById('plans-banner')?.scrollIntoView({ behavior: 'smooth' });
-  }, 100);
-}
-
-// ===== PIANI BANNER: aggiorna in base al piano attivo =====
-function updatePlansBanner() {
-  const banner = document.getElementById('plans-banner');
-  if (!banner) return;
-  const title = document.getElementById('plans-banner-title');
-  const subtitle = document.getElementById('plans-banner-subtitle');
-  if (!currentUser) return;
-  const meta = currentUser.user_metadata || {};
-  const plan = meta.plan || 'trial';
-
-  if (plan === 'trial') {
-    if (title) title.textContent = 'Scegli il tuo piano';
-    if (subtitle) subtitle.textContent = 'La prova gratuita include 2 comunicati. Attiva un piano per continuare.';
-    // Evidenzia tutti i piani
-    ['starter','professional','business'].forEach(p => {
-      const card = document.getElementById('plan-card-' + p);
-      if (card) card.style.opacity = '1';
-    });
-  } else {
-    // Utente ha già un piano attivo
-    if (title) title.textContent = 'Il tuo piano: ' + plan.charAt(0).toUpperCase() + plan.slice(1);
-    if (subtitle) subtitle.textContent = 'Vuoi passare a un piano superiore? Clicca sul piano desiderato.';
-    // Opacizza il piano corrente, evidenzia quelli superiori
-    const order = ['starter','professional','business'];
-    const idx = order.indexOf(plan);
-    order.forEach((p, i) => {
-      const card = document.getElementById('plan-card-' + p);
-      if (!card) return;
-      if (i <= idx) {
-        card.style.opacity = '0.4';
-        card.style.pointerEvents = 'none';
-        const btn = card.querySelector('span[style*="background:#b8860b"]');
-        if (btn) btn.textContent = i === idx ? '✓ Piano attivo' : 'Piano inferiore';
-      } else {
-        card.style.opacity = '1';
-        card.style.pointerEvents = 'auto';
-      }
-    });
-  }
-}
-
-// ===== ADMIN =====
-const ADMIN_EMAIL = 'sandramanzi@mediacomunikiamo.it';
-let adminUsers = [];
-let auditLog = JSON.parse(localStorage.getItem('pressai_audit_log') || '[]');
-
-function isAdmin() {
-  return currentUser?.email === ADMIN_EMAIL;
-}
-
-function addAuditEntry(action, targetEmail) {
-  const entry = {
-    ts: new Date().toISOString(),
-    admin: currentUser.email,
-    action,
-    target: targetEmail
-  };
-  auditLog.unshift(entry);
-  if (auditLog.length > 200) auditLog = auditLog.slice(0, 200);
-  localStorage.setItem('pressai_audit_log', JSON.stringify(auditLog));
-  renderAuditLog();
-}
-
-function renderAuditLog() {
-  const el = document.getElementById('audit-log-list');
-  if (!el) return;
-  if (auditLog.length === 0) {
-    el.textContent = 'Nessuna azione registrata.';
-    return;
-  }
-  el.innerHTML = auditLog.map(e =>
-    `<div>${e.ts.replace('T',' ').slice(0,19)} | ${e.action} | ${e.target}</div>`
-  ).join('');
-}
-
-async function adminLoadUsers() {
-  if (!isAdmin()) return;
-  addAuditEntry('LOAD_USERS_LIST', '—');
-  const listEl = document.getElementById('admin-users-list');
-  listEl.innerHTML = '<p style="color:var(--text-muted)">Caricamento...</p>';
-
-  try {
-    // Carica utenti tramite Supabase (richiede service key — usiamo la funzione netlify)
-    const res = await fetch('/.netlify/functions/admin-users', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'list_users', authToken: (await sb.auth.getSession()).data.session?.access_token })
-    });
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-    adminUsers = data.users || [];
-    renderAdminUsers(adminUsers);
-  } catch(e) {
-    listEl.innerHTML = `<p style="color:var(--error)">Errore: ${e.message}</p>`;
-  }
-}
-
-function adminFilterUsers() {
-  const q = document.getElementById('admin-search').value.toLowerCase();
-  const filtered = adminUsers.filter(u =>
-    u.email?.toLowerCase().includes(q) ||
-    u.user_metadata?.company_name?.toLowerCase().includes(q)
-  );
-  renderAdminUsers(filtered);
-}
-
-function renderAdminUsers(users) {
-  const listEl = document.getElementById('admin-users-list');
-  if (!users.length) {
-    listEl.innerHTML = '<p style="color:var(--text-muted)">Nessun utente trovato.</p>';
-    return;
-  }
-  listEl.innerHTML = users.map(u => {
-    const plan = u.plan || 'trial';
-    const planColor = plan === 'trial' ? '#888' : plan === 'business' ? '#b8860b' : '#1a3a5c';
-    return `
-    <div style="background:white; border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div>
-        <div style="font-weight:600; font-size:14px;">${u.ragione_sociale || '—'}</div>
-        <div style="font-size:13px; color:var(--text-muted);">${u.email || '—'}</div>
-        <div style="font-size:12px; margin-top:4px;">
-          <span style="background:${planColor}; color:white; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">${plan.toUpperCase()}</span>
-          <span style="color:var(--text-muted); margin-left:8px;">Crediti usati: ${u.credits_used || 0}</span>
-          <span style="color:var(--text-muted); margin-left:8px;">${u.city || ''}</span>
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button onclick="adminImpersonate('${u.id}','${u.email}')" style="background:var(--navy); color:white; border:none; padding:7px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-family:inherit;">👁 Visualizza</button>
-        <button onclick="adminResetTrial('${u.id}','${u.email}')" style="background:#e67e22; color:white; border:none; padding:7px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-family:inherit;">🔄 Reset Trial</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-async function adminImpersonate(userId, userEmail) {
-  if (!isAdmin()) return;
-  if (!confirm(`Stai per visualizzare l'account di ${userEmail}.\nQuesta azione verrà registrata nell'audit log.`)) return;
-  addAuditEntry('IMPERSONATE_VIEW', userEmail);
-
-  try {
-    const res = await fetch('/.netlify/functions/admin-users', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'get_user_detail', targetUserId: userId, authToken: (await sb.auth.getSession()).data.session?.access_token })
-    });
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-
-    // Mostra dati utente in un pannello
-    const p = data.profile || {};
-    alert(
-      'ACCOUNT: ' + userEmail + '\n\n' +
-      'Azienda: ' + (p.ragione_sociale || p.company_name || '—') + '\n' +
-      'Telefono: ' + (p.phone || '—') + '\n' +
-      'Partita IVA: ' + (p.p_iva || '—') + '\n' +
-      'PEC: ' + (p.pec || '—') + '\n' +
-      'Indirizzo: ' + (p.indirizzo || '—') + ' ' + (p.city || '') + ' ' + (p.provincia || '') + '\n' +
-      'Sito web: ' + (p.website || '—') + '\n' +
-      'Referente stampa: ' + (p.press_contact || '—') + '\n\n' +
-      'Piano: ' + (p.plan || 'trial').toUpperCase() + '\n' +
-      'Crediti usati: ' + (p.credits_used || 0) + '\n' +
-      'Trial scaduto: ' + (p.trial_completed ? 'Sì' : 'No') + '\n' +
-      'Comunicati generati: ' + (data.releases?.length || 0)
-    );
-  } catch(e) {
-    alert('Errore: ' + e.message);
-  }
-}
-
-async function adminResetTrial(userId, userEmail) {
-  if (!isAdmin()) return;
-  if (!confirm(`Resettare il trial di ${userEmail}?\n\nQuesta operazione:\n- Riattiva 7 giorni di prova\n- Azzera i crediti usati\n- Rimuove il flag trial_completed\n\nVerrà registrata nell'audit log.`)) return;
-  addAuditEntry('RESET_TRIAL', userEmail);
-
-  try {
-    const res = await fetch('/.netlify/functions/admin-users', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'reset_trial', targetUserId: userId, authToken: (await sb.auth.getSession()).data.session?.access_token })
-    });
-    const data = await res.json();
-    if (data.error) throw new Error(data.error);
-    alert(`Trial di ${userEmail} resettato con successo.`);
-    adminLoadUsers();
-  } catch(e) {
-    alert('Errore: ' + e.message);
-  }
-}
-
-
-
-function showApp() {
-  document.getElementById('page-login').classList.remove('active');
-  document.getElementById('page-app').classList.add('active');
-  document.getElementById('user-email-display').textContent = currentUser.email;
-  // Aggiorna banner piani
-  setTimeout(updatePlansBanner, 100);
-  // Mostra sezione admin se è l'admin
-  if (isAdmin()) {
-    document.getElementById('admin-section').style.display = 'block';
-    renderAuditLog();
-  }
-}
-
-// ===== NAVIGATION =====
-function showView(view) {
-  if (view === 'admin' && !isAdmin()) return;
-  
-  if (view === 'generator') {
-    const meta = currentUser.user_metadata || {};
-    const creditsUsed = meta.credits_used || 0;
-    const maxCredits = PLAN_CREDITS[currentPlan];
-    
-    if (currentPlan === 'trial' && !isTrialActive) {
-      document.getElementById('trial-expired-overlay').style.display = 'flex';
-      return;
-    }
-    if (maxCredits !== 999 && creditsUsed >= maxCredits) {
-      alert('Hai esaurito i comunicati del tuo piano. Passa a un piano superiore.');
-      return;
-    }
-    
-    chatHistory = [];
-    currentPhase = 1;
-    uploadedFiles = [];
-    document.getElementById('chat-messages').innerHTML = `
-      <div class="msg-bubble ai">
-        <span class="ai-label">Press AI — Redattore</span>
-        Ciao! Sono il motore editoriale di Press AI. Raccontami la notizia che vuoi comunicare: cosa sta succedendo nella tua azienda? Descrivimelo come lo racconteresti a un amico.
-      </div>
-    `;
-    document.getElementById('uploaded-files').innerHTML = '';
-    document.getElementById('file-upload-area').classList.remove('has-files');
-    document.getElementById('outlets-section').style.display = 'none';
-    setPhase(1);
-  }
-
-  if (view === 'admin') {
-    adminLoadUsers();
-  }
-
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('view-' + view).classList.add('active');
-
-  if (view === 'generator') {
-    document.querySelectorAll('.nav-item')[1].classList.add('active');
-  } else if (view === 'archive') {
-    document.querySelectorAll('.nav-item')[2].classList.add('active');
-  } else if (view === 'admin') {
-    // nessun nav-item attivo per admin
-  } else {
-    document.querySelectorAll('.nav-item')[0].classList.add('active');
-  }
-
-}
-
-function switchTab(tab, el) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  if (el) el.classList.add('active');
-  document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
-  document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
-  document.getElementById('login-msg').innerHTML = '';
-}
-
-// ===== FILE UPLOAD =====
-function handleFileUpload(event) {
-  const files = Array.from(event.target.files);
-  const maxSize = 10 * 1024 * 1024;
-  
-  files.forEach(file => {
-    if (file.size > maxSize) {
-      alert(`Il file ${file.name} supera i 10MB`);
-      return;
-    }
-    
-    uploadedFiles.push(file);
-    
-    const tag = document.createElement('div');
-    tag.className = 'file-tag';
-    tag.innerHTML = `
-      📎 ${file.name}
-      <span class="remove" onclick="removeFile('${file.name}')">×</span>
-    `;
-    document.getElementById('uploaded-files').appendChild(tag);
-  });
-  
-  if (uploadedFiles.length > 0) {
-    document.getElementById('file-upload-area').classList.add('has-files');
-  }
-  
-  event.target.value = '';
-}
-
-function removeFile(filename) {
-  uploadedFiles = uploadedFiles.filter(f => f.name !== filename);
-  renderUploadedFiles();
-}
-
-function renderUploadedFiles() {
-  const container = document.getElementById('uploaded-files');
-  container.innerHTML = '';
-  
-  uploadedFiles.forEach(file => {
-    const tag = document.createElement('div');
-    tag.className = 'file-tag';
-    tag.innerHTML = `
-      📎 ${file.name}
-      <span class="remove" onclick="removeFile('${file.name}')">×</span>
-    `;
-    container.appendChild(tag);
-  });
-  
-  if (uploadedFiles.length === 0) {
-    document.getElementById('file-upload-area').classList.remove('has-files');
-  }
-}
-
-// ===== CHAT / AI =====
-function handleKey(e) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
-  }
-}
-
-async function sendMessage() {
-  const input = document.getElementById('chat-input');
-  const text = input.value.trim();
-  if (!text) return;
-
-  input.value = '';
-  addChatMessage(text, 'user');
-  chatHistory.push({ role: 'user', content: text });
-
-  showTyping(true);
-  document.getElementById('btn-send').disabled = true;
-
-  try {
-    let userMessage = text;
-    if (uploadedFiles.length > 0) {
-      const fileList = uploadedFiles.map(f => f.name).join(', ');
-      userMessage += `\n\n[File allegati: ${fileList}]`;
-      chatHistory[chatHistory.length - 1].content = userMessage;
-    }
-
-    // CHIAMATA ALLA NETLIFY FUNCTION INVECE DI ANTHROPIC DIRETTO
-    const response = await fetch('/.netlify/functions/generate-press-release', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        system: buildSystemPrompt(),
-        messages: chatHistory
-      })
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.error || `HTTP ${response.status}`);
-    }
-
-    const result = await response.json();
-    const aiText = result.content?.[0]?.text || 'Errore nella risposta. Riprova.';
-
-    showTyping(false);
-    addChatMessage(aiText, 'ai');
-    chatHistory.push({ role: 'assistant', content: aiText });
-
-    updatePhase(aiText);
-
-  } catch (err) {
-    showTyping(false);
-    let errorMsg = 'Errore: ';
-    
-    if (err.message.includes('Failed to fetch')) {
-      errorMsg += 'Impossibile connettersi al server. Verifica che la Netlify Function sia attiva.';
-    } else {
-      errorMsg += err.message;
-    }
-    
-    addChatMessage(errorMsg, 'ai');
-    console.error('Function Error:', err);
-  }
-
-  document.getElementById('btn-send').disabled = false;
-}
-
-function addChatMessage(text, role) {
-  const container = document.getElementById('chat-messages');
-  const div = document.createElement('div');
-  div.className = 'msg-bubble ' + role;
-  
-  if (role === 'ai') {
-    const hasCommunique = text.includes('TITOLO') || text.includes('**TITOLO**');
-    const copyBtn = hasCommunique ? '<button class="copy-btn" onclick="copyToClipboard(this)">📋 Copia comunicato</button>' : '';
-    div.innerHTML = `<span class="ai-label">Press AI — Redattore</span><pre>${escapeHtml(text)}</pre>${copyBtn}`;
-  } else {
-    div.textContent = text;
-  }
-  
-  container.appendChild(div);
-  container.scrollTop = container.scrollHeight;
-}
-
-function copyToClipboard(btn) {
-  const bubble = btn.closest('.msg-bubble');
-  const text = bubble.querySelector('pre').textContent;
-  
-  navigator.clipboard.writeText(text).then(() => {
-    const originalText = btn.textContent;
-    btn.textContent = '✓ Copiato!';
-    setTimeout(() => {
-      btn.textContent = originalText;
-    }, 2000);
-  });
-}
-
-function showTyping(show) {
-  const container = document.getElementById('chat-messages');
-  const existing = document.getElementById('typing');
-  if (existing) existing.remove();
-
-  if (show) {
-    const div = document.createElement('div');
-    div.id = 'typing';
-    div.className = 'typing-indicator';
-    div.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
-    container.appendChild(div);
-    container.scrollTop = container.scrollHeight;
-  }
-}
-
-function updatePhase(text) {
-  const lower = text.toLowerCase();
-  
-  // FASE 4: Comunicato generato → mostra contatti
-  // Pattern di riconoscimento: "comunicato stampa" all'inizio + data città, o lunghezza significativa
-  if (lower.includes('**comunicato stampa**') || 
-      (lower.includes('comunicato stampa') && text.length > 600) ||
-      (lower.match(/\b(milano|roma|torino|firenze|bologna|napoli|venezia|genova),\s+\w+\s+202[0-9]/i))) {
-    setPhase(4);
-    saveRelease(text);
-    incrementCreditsUsed();
-    showMediaOutlets();  // Mostra STEP 4 con contatti
-  } 
-  // FASE 3: Proposta angoli editoriali
-  else if (lower.includes('angolo') || lower.includes('angoli editoriali')) {
-    setPhase(3);
-  } 
-  // FASE 2: Intervista in corso
-  else if (chatHistory.length > 2) {
-    setPhase(2);
-  }
-}
-
-function setPhase(n) {
-  currentPhase = n;
-  for (let i = 1; i <= 4; i++) {
-    const el = document.getElementById('phase-' + i);
-    el.classList.remove('active', 'done');
-    if (i < n) el.classList.add('done');
-    else if (i === n) el.classList.add('active');
-  }
-}
-
-async function incrementCreditsUsed() {
-  const meta = currentUser.user_metadata || {};
-  const newCreditsUsed = (meta.credits_used || 0) + 1;
-  
-  const { error } = await sb.auth.updateUser({
-    data: { ...meta, credits_used: newCreditsUsed }
-  });
-  
-  if (!error) {
-    currentUser.user_metadata.credits_used = newCreditsUsed;
-    await loadUserPlan();
-  }
-}
-
-// =====================================================
-// RILEVAMENTO SETTORE DAL TESTO DEL COMUNICATO
-// =====================================================
-function detectSectorFromRelease(text) {
-  const lower = text.toLowerCase();
-  const sectorKeywords = {
-    'Cosmetica': ['cosmet', 'beauty', 'bellezza', 'skincare', 'make-up', 'makeup', 'profum', 'crema', 'siero', 'dermato', 'inci', 'balsam', 'trucco', 'fondotinta', 'rossetto', 'idratante', 'tonico'],
-    'Food': ['alimentar', 'food', 'gastronomia', 'enogastronom', 'vino', 'olio', 'pasta', 'formaggio', 'ristoran', 'dolce', 'panificio', 'bevanda', 'birra', 'caffè', 'biologico', 'bio ', 'horeca', 'gdo', 'ricetta', 'chef', 'cucina', 'gusto', 'prodotto tipico', 'dop', 'igp'],
-    'Manifatturiero': ['manifattur', 'fonderia', 'pressofusione', 'lavorazione metalli', 'meccanica', 'macchine utensili', 'automazione industriale', 'industria 4.0', 'subfornitura', 'verniciatura', 'siderurgia', 'metallurgia', 'stabilimento produttivo', 'impianto'],
-    'Marketing': ['marketing', 'comunicazione', 'pubblicità', 'agenzia', 'brand', 'campagna', 'digital marketing', 'seo', 'influencer', 'content', 'social media', 'pr ', 'relazioni pubbliche', 'media planning'],
-    'Packaging': ['packaging', 'imballaggio', 'confezionamento', 'etichetta', 'cartone', 'plastica riciclata', 'converting', 'flexo', 'sostenibilità imballaggio'],
-    'Retail': ['retail', 'gdo', 'distribuzione moderna', 'supermercato', 'punto vendita', 'negozio', 'e-commerce retail', 'shop'],
-    'Wellness': ['wellness', 'benessere', 'yoga', 'meditazione', 'naturopatia', 'fitoterapia', 'integratori', 'erboristeria', 'spa', 'centro estetico', 'terme', 'fitness', 'alimentazione sana', 'stile di vita'],
-    'Tech': ['tecnologia', 'software', 'digitale', 'startup', 'piattaforma', 'app', 'intelligenza artificiale', 'cloud', 'cybersecurity', 'saas', 'e-commerce', 'fintech', 'ict', 'digital transformation', 'data', 'algoritmo', 'intelligenza artificiale'],
-    'Moda': ['moda', 'fashion', 'abbigliamento', 'tessile', 'luxury', 'lusso', 'sartoria', 'calzatur', 'accessori moda', 'collezione', 'sfilata', 'stilista', 'brand moda'],
-    'Arredamento': ['arredamento', 'design', 'mobili', 'interior', 'decorazione', 'illuminazione', 'cucina componibile', 'contract', 'architettura', 'abitare'],
-    'Sostenibilità': ['sostenibil', 'green', 'rinnovabile', 'ambiente', 'carbonio', 'riciclo', 'economia circolare', 'emissioni', 'esg', 'energia rinnovabile', 'efficienza energetica', 'decarbonizzazione'],
-    'Logistica': ['logistica', 'supply chain', 'trasporto', 'spedizione', 'magazzino', 'distribuzione', 'corriere', 'freight', 'autotrasporto', 'filiera'],
-    'Hospitality': ['hotel', 'albergo', 'turismo', 'ospitalità', 'hospitality', 'resort', 'b&b', 'agriturismo', 'ristorazione', 'viaggi', 'destinazione turistica'],
-    'Farmaceutico': ['farmac', 'medicinale', 'farmacia', 'nutraceutico', 'dispositivo medico', 'biotecnolog', 'clinico', 'terapia', 'paziente', 'salute', 'healthcare', 'sanità'],
-    'Automotive': ['auto', 'veicolo', 'motore', 'automotive', 'concessionaria', 'flotta', 'mobilità', 'elettrico', 'ibrido', 'ricambi', 'officina', 'fleet'],
-    'Pet Care': ['animali', 'pet', 'cane', 'gatto', 'veterinar', 'zootecnia', 'mangime', 'petfood', 'quattrozampe', 'animale domestico'],
-  };
-
-  let bestSector = null;
-  let bestScore = 0;
-  for (const [sector, keywords] of Object.entries(sectorKeywords)) {
-    let score = 0;
-    for (const kw of keywords) {
-      if (lower.includes(kw)) score++;
-    }
-    if (score > bestScore) {
-      bestScore = score;
-      bestSector = sector;
-    }
-  }
-  return bestSector || 'Manifatturiero'; // fallback generico
-}
-
-// =====================================================
-// MOSTRA TESTATE FILTRATE PER SETTORE
-// =====================================================
-async function showMediaOutlets() {
-  const section = document.getElementById('outlets-section');
-  const list = document.getElementById('outlets-list');
-  const trialNotice = document.getElementById('outlets-trial-notice');
-
-  section.style.display = 'block';
-  list.innerHTML = '<div style="padding:16px;color:rgba(255,255,255,0.6);">⏳ Ricerca testate pertinenti...</div>';
-
-  // Rileva settore dall'ultimo comunicato generato
-  const lastRelease = chatHistory.filter(m => m.role === 'assistant').slice(-1)[0]?.content || '';
-  const detectedSector = detectSectorFromRelease(lastRelease);
-
-  // Recupera token sessione
-  const { data: { session } } = await sb.auth.getSession();
-  const authToken = session?.access_token;
-
-  let outlets = [];
-
-  try {
-    const res = await fetch('/.netlify/functions/search-journalists', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sector: detectedSector, authToken })
-    });
-    const data = await res.json();
-    outlets = data.results || [];
-  } catch (e) {
-    console.error('Errore caricamento testate:', e);
-  }
-
-  // Fallback su array statico se Supabase è vuoto
-  if (!outlets || outlets.length === 0) {
-    outlets = MEDIA_OUTLETS.map(o => ({ outlet: o.name, email: o.email, phone: o.phone, locked: false }));
-  }
-
-  // Header settore rilevato
-  const sectorHeader = `<div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:12px;">📂 Settore rilevato: <strong style="color:#a78bfa">${detectedSector}</strong> — ${outlets.length} testate trovate</div>`;
-
-  // TRIAL: solo nomi, email bloccate
-  if (isTrialActive) {
-    trialNotice.style.display = 'block';
-    trialNotice.textContent = '🔒 Stai usando la prova gratuita. Acquista un piano per accedere ai contatti delle redazioni.';
-    list.innerHTML = sectorHeader + outlets.map(o => `
-      <div class="outlet-item">
-        <div class="outlet-name">📰 ${o.outlet}</div>
-        <div class="outlet-email hidden">🔒 Email disponibile nei piani a pagamento</div>
-      </div>
-    `).join('');
-
-  // STARTER: nomi + email
-  } else if (currentPlan === 'starter') {
-    trialNotice.style.display = 'none';
-    list.innerHTML = sectorHeader + outlets.map(o => `
-      <div class="outlet-item">
-        <div class="outlet-name">📰 ${o.outlet}</div>
-        <div class="outlet-email">${o.email ? '✉️ ' + o.email : '<span style="opacity:0.4">Email non disponibile</span>'}</div>
-      </div>
-    `).join('');
-
-  // PROFESSIONAL: nomi + email + telefono
-  } else if (currentPlan === 'professional') {
-    trialNotice.style.display = 'none';
-    list.innerHTML = sectorHeader + outlets.map(o => `
-      <div class="outlet-item">
-        <div class="outlet-name">📰 ${o.outlet}</div>
-        <div class="outlet-contact">
-          <div class="outlet-email">${o.email ? '✉️ ' + o.email : ''}</div>
-          <div class="outlet-phone">${o.phone ? '📞 ' + o.phone : ''}</div>
-        </div>
-      </div>
-    `).join('');
-
-  // BUSINESS: nomi + email + telefono + rassegna stampa
-  } else if (currentPlan === 'business') {
-    trialNotice.style.display = 'none';
-    list.innerHTML = sectorHeader + outlets.map(o => `
-      <div class="outlet-item">
-        <div class="outlet-name">📰 ${o.outlet}</div>
-        <div class="outlet-contact">
-          <div class="outlet-email">${o.email ? '✉️ ' + o.email : ''}</div>
-          <div class="outlet-phone">${o.phone ? '📞 ' + o.phone : ''}</div>
-        </div>
-      </div>
-    `).join('') + `
-      <div class="press-monitoring">
-        <h4>📊 Rassegna Stampa — Piano Business</h4>
-        <p>Monitoriamo ogni giorno gli articoli online che menzionano la tua azienda, per i 30 giorni successivi a ogni comunicato inviato.</p>
-        <button onclick="loadPressClippings()" style="margin:12px 0;padding:8px 18px;background:#7c3aed;border:none;border-radius:8px;color:white;font-size:13px;font-weight:600;cursor:pointer;">🔄 Aggiorna rassegna stampa</button>
-        <div id="clippings-list" style="margin-top:8px;"></div>
-      </div>
-    `;
-    loadPressClippings();
-  }
-}
-
-async function loadPressClippings() {
-  const container = document.getElementById('clippings-list');
-  if (!container) return;
-  container.innerHTML = '<p style="font-size:13px;color:rgba(255,255,255,0.4);">⏳ Ricerca in corso...</p>';
-  try {
-    const { data: { session } } = await sb.auth.getSession();
-    const res = await fetch('/.netlify/functions/press-monitoring', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ authToken: session?.access_token })
-    });
-    const data = await res.json();
-    if (data.clippings && data.clippings.length > 0) {
-      container.innerHTML = `
-        <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:10px;">${data.clippings.length} articoli trovati — ${data.new_found > 0 ? data.new_found + ' nuovi' : 'nessun nuovo'}</p>
-        ${data.clippings.map(c => `
-          <div style="padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:8px;margin-bottom:6px;">
-            <a href="${c.url}" target="_blank" style="color:#a78bfa;text-decoration:none;font-size:13px;">${c.title}</a>
-            <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px;">${c.source || ''} · ${c.found_at ? new Date(c.found_at).toLocaleDateString('it-IT') : ''}</div>
-            ${c.snippet ? `<div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;">${c.snippet}</div>` : ''}
-          </div>
-        `).join('')}
-      `;
-    } else {
-      container.innerHTML = '<p style="font-size:13px;color:rgba(255,255,255,0.35);">Nessun articolo trovato ancora. La ricerca viene aggiornata ogni 24 ore.</p>';
-    }
-  } catch(e) {
-    container.innerHTML = '<p style="font-size:13px;color:#f87171;">Errore nel caricamento della rassegna stampa.</p>';
-  }
-}
-
-// ===== RELEASES =====
-async function saveRelease(content) {
-  const title = extractTitle(content);
-  try {
-    await sb.from('press_releases').insert({
-      user_id: currentUser.id,
-      title,
-      content,
-      status: 'draft',
-      created_at: new Date().toISOString()
-    });
-  } catch(e) { console.warn('Supabase save failed, usando localStorage:', e); }
-  // Aggiorna sempre anche localStorage come cache locale
-  const releases = getStoredReleases();
-  releases.unshift({ id: Date.now(), title, date: new Date().toISOString(), status: 'draft', content });
-  localStorage.setItem('pressai_releases_' + currentUser.id, JSON.stringify(releases));
-  renderRecentList(releases);
-  renderArchive(releases);
-  document.getElementById('stat-total').textContent = releases.length;
-}
-
-async function loadReleasesFromSupabase() {
-  if (!currentUser) return;
-  try {
-    const { data, error } = await sb
-      .from('press_releases')
-      .select('id, title, content, status, created_at')
-      .eq('user_id', currentUser.id)
-      .order('created_at', { ascending: false });
-    if (error || !data || !data.length) return;
-    const releases = data.map(r => ({
-      id: r.id, title: r.title, date: r.created_at, status: r.status, content: r.content
-    }));
-    // Aggiorna cache locale
-    localStorage.setItem('pressai_releases_' + currentUser.id, JSON.stringify(releases));
-    renderRecentList(releases);
-    renderArchive(releases);
-    document.getElementById('stat-total').textContent = releases.length;
-  } catch(e) { console.warn('Supabase load failed:', e); }
-}
-
-function getStoredReleases() {
-  if (!currentUser) return [];
-  try {
-    return JSON.parse(localStorage.getItem('pressai_releases_' + currentUser.id) || '[]');
-  } catch { return []; }
-}
-
-function extractTitle(text) {
-  const match = text.match(/TITOLO[:\s]+(.+)/i) || text.match(/^\*\*TITOLO\*\*[:\s]*\n(.+)/m);
-  return match ? match[1].trim().slice(0, 60) : 'Comunicato del ' + new Date().toLocaleDateString('it-IT');
-}
-
-function renderRecentList(releases) {
-  const container = document.getElementById('recent-list');
-  if (!releases.length) {
-    container.innerHTML = '<div class="empty-state"><div class="icon">📝</div><p>Nessun comunicato ancora. Crea il tuo primo!</p></div>';
-    return;
-  }
-  container.innerHTML = releases.slice(0, 3).map(r => `
-    <div class="release-card">
-      <div class="release-info">
-        <h4>${escapeHtml(r.title)}</h4>
-        <span>${new Date(r.date).toLocaleDateString('it-IT')}</span>
-      </div>
-      <span class="release-status status-${r.status}">${r.status === 'draft' ? 'Bozza' : r.status === 'closed' ? 'Chiuso' : 'Bozza'}</span>
-    </div>
-  `).join('');
-}
-
-// Archivio in memoria per accesso sicuro tramite indice
-let _archiveReleases = [];
-
-function renderArchive(releases) {
-  _archiveReleases = releases;
-  const container = document.getElementById('archive-list');
-  if (!releases.length) {
-    container.innerHTML = '<div class="archive-empty">📁 Il tuo archivio è vuoto.</div>';
-    return;
-  }
-  container.innerHTML = releases.map((r, idx) => `
-    <div class="release-card" data-idx="${idx}">
-      <div class="release-info">
-        <h4>${escapeHtml(r.title)}</h4>
-        <span>${new Date(r.date).toLocaleDateString('it-IT')}</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="release-status status-${r.status}">${r.status === 'draft' ? 'Bozza' : r.status === 'closed' ? 'Chiuso' : 'Bozza'}</span>
-        <button data-idx="${idx}" class="btn-leggi-release"
-          style="padding:4px 12px;background:#1a3a5c;color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer;">
-          📄 Leggi
-        </button>
-        ${r.status !== 'closed' ? `<button data-idx="${idx}" class="btn-chiudi-release"
-          style="padding:4px 12px;background:#27ae60;color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer;">
-          ✓ Chiudi comunicato
-        </button>` : ''}
-      </div>
-    </div>
-  `).join('');
-
-  // Rimuovi vecchi listener prima di aggiungerne uno nuovo
-  const newContainer = container.cloneNode(true);
-  container.parentNode.replaceChild(newContainer, container);
-
-  // Event delegation persistente
-  newContainer.addEventListener('click', function(e) {
-    const btnLeggi = e.target.closest('.btn-leggi-release');
-    if (btnLeggi) {
-      e.stopPropagation();
-      const idx = parseInt(btnLeggi.getAttribute('data-idx'));
-      openReleaseModal(_archiveReleases[idx]);
-      return;
-    }
-    const btnChiudi = e.target.closest('.btn-chiudi-release');
-    if (btnChiudi) {
-      e.stopPropagation();
-      const idx = parseInt(btnChiudi.getAttribute('data-idx'));
-      closeRelease(idx);
-    }
-  });
-}
-
-async function closeRelease(idx) {
-  const release = _archiveReleases[idx];
-  if (!release) return;
-  if (!confirm('Segni questo comunicato come chiuso? Non sarà più modificabile.')) return;
-  try {
-    await sb.from('press_releases').update({ status: 'closed' }).eq('id', release.id).eq('user_id', currentUser.id);
-    _archiveReleases[idx].status = 'closed';
-    // Aggiorna anche localStorage
-    const stored = getStoredReleases();
-    const storedIdx = stored.findIndex(r => r.id === release.id);
-    if (storedIdx >= 0) {
-      stored[storedIdx].status = 'closed';
-      localStorage.setItem('pressai_releases_' + currentUser.id, JSON.stringify(stored));
-    }
-    await loadReleasesFromSupabase();
-  } catch(e) {
-    console.error('Errore chiusura comunicato:', e);
-    // Fallback: aggiorna solo localmente
-    _archiveReleases[idx].status = 'closed';
-    renderArchive(_archiveReleases);
-  }
-}
-
-function openReleaseModal(release) {
-  let modal = document.getElementById('release-read-modal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'release-read-modal';
-    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;padding:20px;';
-    modal.innerHTML = '<div style="background:white;border-radius:16px;padding:32px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;">' +
-      '<button id="close-release-modal" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888;">✕</button>' +
-      '<h3 style="color:#1a3a5c;margin-bottom:20px;font-size:18px;">📄 Comunicato stampa</h3>' +
-      '<pre id="release-read-content" style="white-space:pre-wrap;font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#333;"></pre>' +
-      '<button id="copy-release-btn" style="margin-top:20px;padding:10px 20px;background:#1a3a5c;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px;">📋 Copia testo</button>' +
-      '</div>';
-    document.body.appendChild(modal);
-    document.getElementById('close-release-modal').addEventListener('click', () => { modal.style.display = 'none'; });
-    document.getElementById('copy-release-btn').addEventListener('click', () => {
-      const text = document.getElementById('release-read-content').textContent;
-      navigator.clipboard.writeText(text).then(() => alert('Testo copiato!'));
-    });
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-  }
-  document.getElementById('release-read-content').textContent = release.content || '';
-  modal.style.display = 'flex';
-}
-
-// ===== UTILS =====
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
-function showMsg(msg, type) {
-  const el = document.getElementById('login-msg');
-  el.innerHTML = `<div class="msg ${type}">${msg}</div>`;
-}
-
-function showLoading(show) {
-  const overlay = document.getElementById('loading');
-  if (show) overlay.classList.add('show');
-  else overlay.classList.remove('show');
-}
-
-// Modal functions
-function openModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) modal.style.display = 'flex';
-}
-
-function closeModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) modal.style.display = 'none';
-}
-
-// Close modal when clicking outside
-window.addEventListener('click', function(event) {
-  if (event.target.classList.contains('modal')) {
-    event.target.style.display = 'none';
-  }
-});
-
-// ===== INIT =====
-document.addEventListener('DOMContentLoaded', () => {
-  init();
-});
-</script>
-<!-- MODALE RESET PASSWORD -->
-<div id="modal-reset-password" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
-  <div style="background:#1a3a5c; border-radius:16px; padding:40px; max-width:400px; width:90%; text-align:center;">
-    <h2 style="color:#b8860b; margin-bottom:8px;">🔐 Nuova password</h2>
-    <p style="color:rgba(255,255,255,0.7); font-size:14px; margin-bottom:24px;">Scegli una nuova password per accedere a Press AI</p>
-    <div style="margin-bottom:16px; text-align:left;">
-      <label style="font-size:13px; color:rgba(255,255,255,0.6); display:block; margin-bottom:6px;">Nuova password</label>
-      <input type="password" id="new-password" placeholder="Min. 8 caratteri" style="width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; font-size:14px;">
-    </div>
-    <div style="margin-bottom:20px; text-align:left;">
-      <label style="font-size:13px; color:rgba(255,255,255,0.6); display:block; margin-bottom:6px;">Conferma password</label>
-      <input type="password" id="confirm-password" placeholder="Ripeti la password" style="width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; font-size:14px;">
-    </div>
-    <p id="reset-password-msg" style="font-size:13px; margin-bottom:16px; min-height:20px;"></p>
-    <button onclick="doResetPassword()" style="width:100%; padding:14px; background:#b8860b; border:none; border-radius:10px; color:white; font-size:15px; font-weight:700; cursor:pointer;">Salva nuova password</button>
-  </div>
-</div>
-
-</body>
-</html>
-
+  if (piva && !validaPartitaIVA(piva)) return showMsg('Partita IVA
