@@ -1034,4 +1034,757 @@ async function doRegister() {
 
   if (!company || !email || !phone || !password) return showMsg('Compila tutti i campi obbligatori: azienda, email, telefono e password.', 'error');
   if (password.length < 8) return showMsg('La password deve essere di almeno 8 caratteri.', 'error');
-  if (piva && !validaPartitaIVA(piva)) return showMsg('Partita IVA
+  if (piva && !validaPartitaIVA(piva)) return showMsg('Partita IVA non valida. Inserisci le 11 cifre senza prefisso IT (es. 01234567890).', 'error');
+
+  showLoading(true);
+  let result = {};
+  try {
+    const res = await fetch('/.netlify/functions/register-user', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email, password,
+        company_name: company,
+        phone: phone,
+        website: website,
+        press_contact: pressContact || company,
+        p_iva: piva,
+        pec: pec,
+        ragione_sociale: ragione,
+        indirizzo: indirizzo,
+        city: city,
+        provincia: provincia,
+        cap: cap
+      })
+    });
+    result = await res.json();
+  } catch (e) {
+    result = { error: 'Server non raggiungibile. Riprova tra poco.' };
+  }
+  showLoading(false);
+
+  if (result.error) return showMsg(result.error, 'error');
+  showMsg('Account creato! Controlla la tua email per confermare, poi accedi per iniziare la prova gratuita di 7 giorni.', 'success');
+}
+
+async function doLogout() {
+  await sb.auth.signOut();
+  location.reload();
+}
+
+function gestisciSessioneScaduta() {
+  alert('Sessione scaduta. Accedi di nuovo.');
+  doLogout();
+}
+
+// ===== PIANO E CREDITI (letti dal database, non dal browser) =====
+async function loadUserPlan() {
+  const { data: profile, error } = await sb
+    .from('profiles')
+    .select('plan, credits_used, trial_end_date')
+    .eq('id', currentUser.id)
+    .maybeSingle();
+
+  if (error || !profile) {
+    showMsg('Profilo non trovato. Contatta l\'assistenza.', 'error');
+    await sb.auth.signOut();
+    currentUser = null;
+    return false;
+  }
+
+  currentPlan = PLAN_CREDITS[profile.plan] !== undefined ? profile.plan : 'trial';
+  creditsUsed = profile.credits_used || 0;
+  trialEndDate = profile.trial_end_date ? new Date(profile.trial_end_date) : null;
+  isTrialActive = currentPlan === 'trial' && !!trialEndDate && trialEndDate > new Date();
+  aggiornaInterfacciaPiano();
+  return true;
+}
+
+function aggiornaInterfacciaPiano() {
+  const admin = isAdmin();
+  const limite = PLAN_CREDITS[currentPlan];
+  const rimasti = admin ? '∞' : Math.max(0, limite - creditsUsed);
+  const badge = document.getElementById('user-plan-badge');
+
+  if (isTrialActive) {
+    badge.textContent = 'Prova Gratuita';
+    badge.classList.add('trial');
+    document.getElementById('trial-banner').style.display = 'flex';
+    document.getElementById('credits-label').textContent = 'Comunicati rimasti (trial)';
+    const giorni = Math.max(0, Math.ceil((trialEndDate - new Date()) / (1000 * 60 * 60 * 24)));
+    document.getElementById('trial-countdown').textContent =
+      `Ti restano ${giorni} giorni e ${Math.max(0, PLAN_CREDITS.trial - creditsUsed)} comunicati gratuiti`;
+  } else {
+    badge.textContent = currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1);
+    badge.classList.remove('trial');
+    document.getElementById('trial-banner').style.display = 'none';
+    document.getElementById('credits-label').textContent = 'Comunicati rimasti';
+  }
+
+  document.getElementById('credits-display').textContent = rimasti;
+  document.getElementById('stat-credits').textContent = rimasti;
+
+  // Pulsante "Nuovo comunicato": bloccato se prova scaduta o crediti finiti
+  const btn = document.getElementById('btn-new-dashboard');
+  const bloccato = !admin && ((currentPlan === 'trial' && !isTrialActive) || creditsUsed >= limite);
+  if (btn) btn.disabled = bloccato;
+
+  if (!admin && currentPlan === 'trial' && !isTrialActive) {
+    mostraTrialScaduto();
+  }
+  updatePlansBanner();
+}
+
+function mostraTrialScaduto() {
+  aggiornaLinkStripe();
+  document.getElementById('trial-expired-overlay').style.display = 'flex';
+}
+
+function showUpgradePlans() {
+  showView('dashboard');
+  setTimeout(() => {
+    const el = document.getElementById('plans-banner');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+function updatePlansBanner() {
+  const title = document.getElementById('plans-banner-title');
+  const subtitle = document.getElementById('plans-banner-subtitle');
+  if (!title || !subtitle) return;
+
+  if (currentPlan === 'trial') {
+    title.textContent = 'Scegli il tuo piano';
+    subtitle.textContent = 'La prova gratuita include 2 comunicati. Attiva un piano per continuare.';
+    ['starter', 'professional', 'business'].forEach(p => {
+      const card = document.getElementById('plan-card-' + p);
+      if (card) { card.style.opacity = '1'; card.style.pointerEvents = 'auto'; }
+    });
+  } else {
+    title.textContent = 'Il tuo piano: ' + currentPlan.charAt(0).toUpperCase() + currentPlan.slice(1);
+    subtitle.textContent = 'Vuoi passare a un piano superiore? Clicca sul piano desiderato.';
+    const order = ['starter', 'professional', 'business'];
+    const idx = order.indexOf(currentPlan);
+    order.forEach((p, i) => {
+      const card = document.getElementById('plan-card-' + p);
+      if (!card) return;
+      const cta = card.querySelector('.plan-cta');
+      if (i <= idx) {
+        card.style.opacity = '0.4';
+        card.style.pointerEvents = 'none';
+        if (cta) cta.textContent = i === idx ? '✓ Piano attivo' : 'Piano inferiore';
+      } else {
+        card.style.opacity = '1';
+        card.style.pointerEvents = 'auto';
+        if (cta) cta.textContent = 'Attiva →';
+      }
+    });
+  }
+}
+
+function showApp() {
+  document.getElementById('page-login').classList.remove('active');
+  document.getElementById('page-app').classList.add('active');
+  document.getElementById('user-email-display').textContent = currentUser.email;
+  aggiornaLinkStripe();
+  if (isAdmin()) {
+    document.getElementById('admin-section').style.display = 'block';
+  }
+}
+
+// ===== NAVIGATION =====
+function showView(view) {
+  if (view === 'generator') {
+    const admin = isAdmin();
+    const limite = PLAN_CREDITS[currentPlan];
+
+    if (!admin && currentPlan === 'trial' && !isTrialActive) {
+      mostraTrialScaduto();
+      return;
+    }
+    if (!admin && creditsUsed >= limite) {
+      alert('Hai esaurito i comunicati del tuo piano. Passa a un piano superiore.');
+      return;
+    }
+
+    chatHistory = [];
+    currentPhase = 1;
+    uploadedFiles = [];
+    document.getElementById('chat-messages').innerHTML = `
+      <div class="msg-bubble ai">
+        <span class="ai-label">Press AI — Redattore</span>
+        Ciao! Sono il motore editoriale di Press AI. Raccontami la notizia che vuoi comunicare: cosa sta succedendo nella tua azienda? Descrivimelo come lo racconteresti a un amico.
+      </div>
+    `;
+    renderUploadedFiles();
+    document.getElementById('outlets-section').style.display = 'none';
+    setPhase(1);
+  }
+
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sidebar .nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+
+  const navButtons = document.querySelectorAll('.sidebar button.nav-item');
+  if (view === 'generator' && navButtons[1]) navButtons[1].classList.add('active');
+  else if (view === 'archive' && navButtons[2]) navButtons[2].classList.add('active');
+  else if (navButtons[0]) navButtons[0].classList.add('active');
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('login-msg').innerHTML = '';
+}
+
+// ===== FILE UPLOAD =====
+function handleFileUpload(event) {
+  const files = Array.from(event.target.files);
+  const maxSize = 10 * 1024 * 1024;
+
+  files.forEach(file => {
+    if (file.size > maxSize) {
+      alert(`Il file ${file.name} supera i 10MB`);
+      return;
+    }
+    uploadedFiles.push(file);
+  });
+
+  renderUploadedFiles();
+  event.target.value = '';
+}
+
+function renderUploadedFiles() {
+  const container = document.getElementById('uploaded-files');
+  container.innerHTML = '';
+
+  uploadedFiles.forEach((file, idx) => {
+    const tag = document.createElement('div');
+    tag.className = 'file-tag';
+    tag.appendChild(document.createTextNode('📎 ' + file.name + ' '));
+    const x = document.createElement('span');
+    x.className = 'remove';
+    x.textContent = '×';
+    x.addEventListener('click', (e) => {
+      e.stopPropagation();
+      uploadedFiles.splice(idx, 1);
+      renderUploadedFiles();
+    });
+    tag.appendChild(x);
+    container.appendChild(tag);
+  });
+
+  document.getElementById('file-upload-area').classList.toggle('has-files', uploadedFiles.length > 0);
+}
+
+// ===== CHAT / AI =====
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+async function sendMessage() {
+  if (chatBusy) return;
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  let userMessage = text;
+  if (uploadedFiles.length > 0) {
+    userMessage += `\n\n[File allegati: ${uploadedFiles.map(f => f.name).join(', ')}]`;
+  }
+
+  chatBusy = true;
+  input.value = '';
+  addChatMessage(text, 'user');
+  chatHistory.push({ role: 'user', content: userMessage });
+
+  showTyping(true);
+  document.getElementById('btn-send').disabled = true;
+
+  try {
+    const token = await getToken();
+    if (!token) {
+      chatHistory.pop();
+      showTyping(false);
+      gestisciSessioneScaduta();
+      return;
+    }
+
+    const response = await fetch('/.netlify/functions/generate-press-release', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({ messages: chatHistory })
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      chatHistory.pop();
+      showTyping(false);
+      if (result.code === 'non_autenticato') { gestisciSessioneScaduta(); return; }
+      if (result.code === 'trial_scaduto') { mostraTrialScaduto(); }
+      addChatMessage('Errore: ' + (result.error || ('richiesta non riuscita (' + response.status + ')')), 'ai');
+      return;
+    }
+
+    const aiText = (result.content && result.content[0] && result.content[0].text) || '';
+    if (!aiText) {
+      chatHistory.pop();
+      showTyping(false);
+      addChatMessage('Errore nella risposta. Riprova.', 'ai');
+      return;
+    }
+
+    showTyping(false);
+    addChatMessage(aiText, 'ai');
+    chatHistory.push({ role: 'assistant', content: aiText });
+    if (result.truncated) {
+      addChatMessage('La risposta è stata interrotta perché troppo lunga. Scrivi «continua» per proseguire.', 'ai');
+    }
+
+    if (typeof result.credits_used === 'number') creditsUsed = result.credits_used;
+
+    if (result.release_completed) {
+      setPhase(4);
+      await saveRelease(aiText);
+      aggiornaInterfacciaPiano();
+      showMediaOutlets();
+    } else {
+      updatePhase(aiText);
+    }
+
+  } catch (err) {
+    showTyping(false);
+    chatHistory.pop();
+    console.error('Function Error:', err);
+    addChatMessage('Errore: impossibile connettersi al server. Riprova tra poco.', 'ai');
+  } finally {
+    chatBusy = false;
+    document.getElementById('btn-send').disabled = false;
+  }
+}
+
+function addChatMessage(text, role) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg-bubble ' + role;
+
+  if (role === 'ai') {
+    const hasCommunique = text.includes('TITOLO') || text.includes('**TITOLO**');
+    const copyBtn = hasCommunique ? '<button class="copy-btn" onclick="copyToClipboard(this)">📋 Copia comunicato</button>' : '';
+    div.innerHTML = `<span class="ai-label">Press AI — Redattore</span><pre>${escapeHtml(text)}</pre>${copyBtn}`;
+  } else {
+    div.textContent = text;
+  }
+
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function copyToClipboard(btn) {
+  const bubble = btn.closest('.msg-bubble');
+  const text = bubble.querySelector('pre').textContent;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const originalText = btn.textContent;
+    btn.textContent = '✓ Copiato!';
+    setTimeout(() => { btn.textContent = originalText; }, 2000);
+  });
+}
+
+function showTyping(show) {
+  const container = document.getElementById('chat-messages');
+  const existing = document.getElementById('typing');
+  if (existing) existing.remove();
+
+  if (show) {
+    const div = document.createElement('div');
+    div.id = 'typing';
+    div.className = 'typing-indicator';
+    div.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+  }
+}
+
+function updatePhase(text) {
+  const lower = text.toLowerCase();
+  if (lower.includes('angolo') || lower.includes('angoli editoriali')) {
+    setPhase(3);
+  } else if (chatHistory.length > 2) {
+    setPhase(2);
+  }
+}
+
+function setPhase(n) {
+  currentPhase = n;
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('phase-' + i);
+    el.classList.remove('active', 'done');
+    if (i < n) el.classList.add('done');
+    else if (i === n) el.classList.add('active');
+  }
+}
+
+// =====================================================
+// RILEVAMENTO SETTORE DAL TESTO DEL COMUNICATO
+// =====================================================
+function contieneParola(testo, kw) {
+  const k = kw.trim();
+  if (k.length <= 4) {
+    const esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^a-zàèéìòù])' + esc + '($|[^a-zàèéìòù])').test(testo);
+  }
+  return testo.includes(k);
+}
+
+function detectSectorFromRelease(text) {
+  const lower = text.toLowerCase();
+  const sectorKeywords = {
+    'Cosmetica': ['cosmet', 'beauty', 'bellezza', 'skincare', 'make-up', 'makeup', 'profum', 'crema', 'siero', 'dermato', 'inci', 'balsam', 'trucco', 'fondotinta', 'rossetto', 'idratante', 'tonico'],
+    'Food': ['alimentar', 'food', 'gastronomia', 'enogastronom', 'vino', 'olio', 'pasta', 'formaggio', 'ristoran', 'dolce', 'panificio', 'bevanda', 'birra', 'caffè', 'biologico', 'bio ', 'horeca', 'gdo', 'ricetta', 'chef', 'cucina', 'gusto', 'prodotto tipico', 'dop', 'igp'],
+    'Manifatturiero': ['manifattur', 'fonderia', 'pressofusione', 'lavorazione metalli', 'meccanica', 'macchine utensili', 'automazione industriale', 'industria 4.0', 'subfornitura', 'verniciatura', 'siderurgia', 'metallurgia', 'stabilimento produttivo', 'impianto'],
+    'Marketing': ['marketing', 'comunicazione', 'pubblicità', 'agenzia', 'brand', 'campagna', 'digital marketing', 'seo', 'influencer', 'content', 'social media', 'pr ', 'relazioni pubbliche', 'media planning'],
+    'Packaging': ['packaging', 'imballaggio', 'confezionamento', 'etichetta', 'cartone', 'plastica riciclata', 'converting', 'flexo', 'sostenibilità imballaggio'],
+    'Retail': ['retail', 'gdo', 'distribuzione moderna', 'supermercato', 'punto vendita', 'negozio', 'e-commerce retail', 'shop'],
+    'Wellness': ['wellness', 'benessere', 'yoga', 'meditazione', 'naturopatia', 'fitoterapia', 'integratori', 'erboristeria', 'spa', 'centro estetico', 'terme', 'fitness', 'alimentazione sana', 'stile di vita'],
+    'Tech': ['tecnologia', 'software', 'digitale', 'startup', 'piattaforma', 'app', 'intelligenza artificiale', 'cloud', 'cybersecurity', 'saas', 'e-commerce', 'fintech', 'ict', 'digital transformation', 'data', 'algoritmo'],
+    'Moda': ['moda', 'fashion', 'abbigliamento', 'tessile', 'luxury', 'lusso', 'sartoria', 'calzatur', 'accessori moda', 'collezione', 'sfilata', 'stilista', 'brand moda'],
+    'Arredamento': ['arredamento', 'design', 'mobili', 'interior', 'decorazione', 'illuminazione', 'cucina componibile', 'contract', 'architettura', 'abitare'],
+    'Sostenibilità': ['sostenibil', 'green', 'rinnovabile', 'ambiente', 'carbonio', 'riciclo', 'economia circolare', 'emissioni', 'esg', 'energia rinnovabile', 'efficienza energetica', 'decarbonizzazione'],
+    'Logistica': ['logistica', 'supply chain', 'trasporto', 'spedizione', 'magazzino', 'distribuzione', 'corriere', 'freight', 'autotrasporto', 'filiera'],
+    'Hospitality': ['hotel', 'albergo', 'turismo', 'ospitalità', 'hospitality', 'resort', 'b&b', 'agriturismo', 'ristorazione', 'viaggi', 'destinazione turistica'],
+    'Farmaceutico': ['farmac', 'medicinale', 'farmacia', 'nutraceutico', 'dispositivo medico', 'biotecnolog', 'clinico', 'terapia', 'paziente', 'salute', 'healthcare', 'sanità'],
+    'Automotive': ['auto', 'veicolo', 'motore', 'automotive', 'concessionaria', 'flotta', 'mobilità', 'elettrico', 'ibrido', 'ricambi', 'officina', 'fleet'],
+    'Pet Care': ['animali', 'pet', 'cane', 'gatto', 'veterinar', 'zootecnia', 'mangime', 'petfood', 'quattrozampe', 'animale domestico']
+  };
+
+  let bestSector = null;
+  let bestScore = 0;
+  for (const [sector, keywords] of Object.entries(sectorKeywords)) {
+    let score = 0;
+    for (const kw of keywords) {
+      if (contieneParola(lower, kw)) score++;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestSector = sector;
+    }
+  }
+  return bestScore > 0 ? bestSector : null;
+}
+
+// =====================================================
+// TESTATE PER SETTORE (i contatti visibili li decide il server)
+// =====================================================
+function sectorPickerHtml(selected) {
+  return `<div class="sector-picker">
+    <span>${selected ? 'Non è il settore giusto?' : 'Scegli il settore del comunicato:'}</span>
+    <select id="sector-picker">${SETTORI.map(s => `<option value="${escapeHtml(s)}" ${s === selected ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}</select>
+    <button id="sector-picker-btn">Cerca testate</button>
+  </div>`;
+}
+
+function attivaSectorPicker() {
+  const btn = document.getElementById('sector-picker-btn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      showMediaOutlets(document.getElementById('sector-picker').value);
+    });
+  }
+}
+
+async function showMediaOutlets(sectorOverride) {
+  const section = document.getElementById('outlets-section');
+  const list = document.getElementById('outlets-list');
+  const trialNotice = document.getElementById('outlets-trial-notice');
+  trialNotice.style.display = 'none';
+
+  section.style.display = 'block';
+
+  const lastRelease = chatHistory.filter(m => m.role === 'assistant').slice(-1)[0]?.content || '';
+  const sector = sectorOverride || detectSectorFromRelease(lastRelease);
+
+  if (!sector) {
+    list.innerHTML = '<div class="sector-info">Non sono riuscita a capire il settore dal comunicato.</div>' + sectorPickerHtml(null);
+    attivaSectorPicker();
+    return;
+  }
+
+  list.innerHTML = '<div class="sector-info">⏳ Ricerca testate pertinenti...</div>';
+
+  const token = await getToken();
+  if (!token) { gestisciSessioneScaduta(); return; }
+
+  let data = {};
+  let ok = false;
+  try {
+    const res = await fetch('/.netlify/functions/search-journalists', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ sector })
+    });
+    data = await res.json().catch(() => ({}));
+    ok = res.ok;
+  } catch (e) {
+    console.error('Errore caricamento testate:', e);
+  }
+
+  if (!ok) {
+    if (data.code === 'trial_scaduto') { mostraTrialScaduto(); return; }
+    list.innerHTML = `<div class="sector-info">${escapeHtml(data.error || 'Non riesco a caricare le testate in questo momento. Riprova tra poco.')}</div>`;
+    return;
+  }
+
+  const outlets = data.results || [];
+  const header = `<div class="sector-info">📂 Settore: <strong>${escapeHtml(sector)}</strong> — ${outlets.length} testate trovate</div>`;
+
+  if (outlets.length === 0) {
+    list.innerHTML = header + '<div class="sector-info">Nessuna testata trovata per questo settore.</div>' + sectorPickerHtml(sector);
+    attivaSectorPicker();
+    return;
+  }
+
+  if (outlets.some(o => o.locked)) {
+    trialNotice.style.display = 'block';
+    trialNotice.textContent = '🔒 Stai usando la prova gratuita. Acquista un piano per accedere ai contatti delle redazioni.';
+  }
+
+  const righe = outlets.map(o => {
+    if (o.locked) {
+      return `<div class="outlet-item">
+        <div class="outlet-name">📰 ${escapeHtml(o.outlet)}</div>
+        <div class="outlet-email hidden">🔒 Email disponibile nei piani a pagamento</div>
+      </div>`;
+    }
+    return `<div class="outlet-item">
+      <div class="outlet-name">📰 ${escapeHtml(o.outlet)}</div>
+      <div class="outlet-contact">
+        <div class="outlet-email">${o.email ? '✉️ ' + escapeHtml(o.email) : '<span style="opacity:0.4">Email non disponibile</span>'}</div>
+        ${o.phone ? `<div class="outlet-phone">📞 ${escapeHtml(o.phone)}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  let monitoring = '';
+  if (currentPlan === 'business') {
+    monitoring = `
+      <div class="press-monitoring">
+        <h4>📊 Rassegna Stampa — Piano Business</h4>
+        <p>Cerchiamo gli articoli online che citano la tua azienda negli ultimi 30 giorni. La ricerca si aggiorna ogni volta che apri questa pagina o clicchi «Aggiorna».</p>
+        <button id="btn-clippings" style="margin:12px 0;padding:8px 18px;background:#1a3a5c;border:none;border-radius:8px;color:white;font-size:13px;font-weight:600;cursor:pointer;">🔄 Aggiorna rassegna stampa</button>
+        <div id="clippings-list" style="margin-top:8px;"></div>
+      </div>`;
+  }
+
+  list.innerHTML = header + righe + sectorPickerHtml(sector) + monitoring;
+  attivaSectorPicker();
+
+  if (currentPlan === 'business') {
+    document.getElementById('btn-clippings').addEventListener('click', loadPressClippings);
+    loadPressClippings();
+  }
+}
+
+async function loadPressClippings() {
+  const container = document.getElementById('clippings-list');
+  if (!container) return;
+  container.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">⏳ Ricerca in corso...</p>';
+  try {
+    const token = await getToken();
+    const res = await fetch('/.netlify/functions/press-monitoring', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ authToken: token })
+    });
+    const data = await res.json();
+    if (data.clippings && data.clippings.length > 0) {
+      container.innerHTML = `
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">${escapeHtml(data.clippings.length)} articoli trovati — ${data.new_found > 0 ? escapeHtml(data.new_found) + ' nuovi' : 'nessun nuovo'}</p>
+        ${data.clippings.map(c => `
+          <div class="clipping">
+            <a href="${escapeHtml(urlSicuro(c.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.title)}</a>
+            <div class="meta">${escapeHtml(c.source || '')} · ${c.found_at ? escapeHtml(new Date(c.found_at).toLocaleDateString('it-IT')) : ''}</div>
+            ${c.snippet ? `<div class="snippet">${escapeHtml(c.snippet)}</div>` : ''}
+          </div>
+        `).join('')}
+      `;
+    } else {
+      container.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">Nessun articolo trovato ancora.</p>';
+    }
+  } catch (e) {
+    container.innerHTML = '<p style="font-size:13px;color:#c0392b;">Errore nel caricamento della rassegna stampa.</p>';
+  }
+}
+
+// ===== COMUNICATI (salvati su Supabase) =====
+function extractTitle(text) {
+  const match = text.match(/TITOLO[:\s]+(.+)/i) || text.match(/^\*\*TITOLO\*\*[:\s]*\n(.+)/m);
+  return match ? match[1].trim().slice(0, 60) : 'Comunicato del ' + new Date().toLocaleDateString('it-IT');
+}
+
+async function saveRelease(content) {
+  const title = extractTitle(content);
+  const voce = { id: 'locale-' + Date.now(), title, date: new Date().toISOString(), status: 'draft', content };
+  try {
+    const { data, error } = await sb.from('press_releases').insert({
+      user_id: currentUser.id,
+      title,
+      content,
+      status: 'draft',
+      created_at: new Date().toISOString()
+    }).select('id').single();
+    if (error) throw error;
+    voce.id = data.id;
+  } catch (e) {
+    console.warn('Salvataggio comunicato non riuscito:', e);
+    addChatMessage('Attenzione: non sono riuscita a salvare il comunicato in archivio. Copialo adesso con il pulsante «Copia comunicato».', 'ai');
+  }
+  releases.unshift(voce);
+  renderRecentList();
+  renderArchive();
+  aggiornaStatistiche();
+}
+
+async function loadReleasesFromSupabase() {
+  if (!currentUser) return;
+  try {
+    const { data, error } = await sb
+      .from('press_releases')
+      .select('id, title, content, status, created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    releases = (data || []).map(r => ({
+      id: r.id, title: r.title, date: r.created_at, status: r.status, content: r.content
+    }));
+  } catch (e) {
+    console.warn('Caricamento comunicati non riuscito:', e);
+    releases = [];
+  }
+  renderRecentList();
+  renderArchive();
+  aggiornaStatistiche();
+}
+
+function aggiornaStatistiche() {
+  document.getElementById('stat-total').textContent = releases.length;
+  const now = new Date();
+  document.getElementById('stat-month').textContent = releases.filter(r => {
+    const d = new Date(r.date);
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  }).length;
+}
+
+function statoEtichetta(status) {
+  return status === 'closed' ? 'Chiuso' : 'Bozza';
+}
+
+function renderRecentList() {
+  const container = document.getElementById('recent-list');
+  if (!releases.length) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">📝</div><p>Nessun comunicato ancora. Crea il tuo primo!</p></div>';
+    return;
+  }
+  container.innerHTML = releases.slice(0, 3).map(r => `
+    <div class="release-card">
+      <div class="release-info">
+        <h4>${escapeHtml(r.title)}</h4>
+        <span>${escapeHtml(new Date(r.date).toLocaleDateString('it-IT'))}</span>
+      </div>
+      <span class="release-status status-${r.status === 'closed' ? 'closed' : 'draft'}">${statoEtichetta(r.status)}</span>
+    </div>
+  `).join('');
+}
+
+function renderArchive() {
+  const container = document.getElementById('archive-list');
+  if (!releases.length) {
+    container.innerHTML = '<div class="archive-empty">📁 Il tuo archivio è vuoto. I comunicati creati appariranno qui.</div>';
+    return;
+  }
+  container.innerHTML = releases.map((r, idx) => `
+    <div class="release-card">
+      <div class="release-info">
+        <h4>${escapeHtml(r.title)}</h4>
+        <span>${escapeHtml(new Date(r.date).toLocaleDateString('it-IT'))}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="release-status status-${r.status === 'closed' ? 'closed' : 'draft'}">${statoEtichetta(r.status)}</span>
+        <button data-idx="${idx}" class="btn-leggi-release" style="padding:4px 12px;background:#1a3a5c;color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer;">📄 Leggi</button>
+        ${r.status !== 'closed' ? `<button data-idx="${idx}" class="btn-chiudi-release" style="padding:4px 12px;background:#27ae60;color:white;border:none;border-radius:6px;font-size:12px;cursor:pointer;">✓ Chiudi comunicato</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function closeRelease(idx) {
+  const release = releases[idx];
+  if (!release) return;
+  if (!confirm('Segni questo comunicato come chiuso?')) return;
+
+  if (String(release.id).startsWith('locale-')) {
+    release.status = 'closed';
+  } else {
+    const { error } = await sb.from('press_releases').update({ status: 'closed' }).eq('id', release.id).eq('user_id', currentUser.id);
+    if (error) {
+      alert('Non sono riuscita a chiudere il comunicato. Riprova.');
+      return;
+    }
+    release.status = 'closed';
+  }
+  renderRecentList();
+  renderArchive();
+}
+
+function openReleaseModal(release) {
+  let modal = document.getElementById('release-read-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'release-read-modal';
+    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;padding:20px;';
+    modal.innerHTML = '<div style="background:white;border-radius:16px;padding:32px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;">' +
+      '<button id="close-release-modal" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888;">✕</button>' +
+      '<h3 style="color:#1a3a5c;margin-bottom:20px;font-size:18px;">📄 Comunicato stampa</h3>' +
+      '<pre id="release-read-content" style="white-space:pre-wrap;font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#333;"></pre>' +
+      '<button id="copy-release-btn" style="margin-top:20px;padding:10px 20px;background:#1a3a5c;color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px;">📋 Copia testo</button>' +
+      '</div>';
+    document.body.appendChild(modal);
+    document.getElementById('close-release-modal').addEventListener('click', () => { modal.style.display = 'none'; });
+    document.getElementById('copy-release-btn').addEventListener('click', () => {
+      const text = document.getElementById('release-read-content').textContent;
+      navigator.clipboard.writeText(text).then(() => alert('Testo copiato!'));
+    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+  }
+  document.getElementById('release-read-content').textContent = release.content || '';
+  modal.style.display = 'flex';
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('archive-list').addEventListener('click', function(e) {
+    const btnLeggi = e.target.closest('.btn-leggi-release');
+    if (btnLeggi) {
+      e.stopPropagation();
+      openReleaseModal(releases[parseInt(btnLeggi.getAttribute('data-idx'), 10)]);
+      return;
+    }
+    const btnChiudi = e.target.closest('.btn-chiudi-release');
+    if (btnChiudi) {
+      e.stopPropagation();
+      closeRelease(parseInt(btnChiudi.getAttribute('data-idx'), 10));
+    }
+  });
+  init();
+});
+</script>
+</body>
+</html>
